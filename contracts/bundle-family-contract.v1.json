@@ -72,7 +72,7 @@
   },
   "approval_gate_rule": {
     "statement": "A manifest whose content hash is pinned by a live approval receives neither field.",
-    "reason": "manifests/module-readme-discovery.approvals.ASUS-GEI.v1.json pins exact bundle content hashes with default_action deny. Writing an additive field would change the hash and silently invalidate a granted approval.",
+    "reason": "manifests/module-readme-discovery.approvals.redacted-host.v1.json pins exact bundle content hashes with default_action deny. Writing an additive field would change the hash and silently invalidate a granted approval.",
     "remedy": "The intended value is recorded in the catalog under pillars.omissions instead.",
     "affected_at_authoring_time": [
       "ellmos-dev-lifecycle-bundle",
@@ -95,5 +95,5 @@
       "a bundle does not reference itself, directly or through a cycle"
     ]
   },
-  "content_hash": "679f5beb25821e1b1714cb4db1595dcce53e48aea6d6d19d3af377314bb786c4"
+  "content_hash": "1743b69052496838b26d378e8e3fe486e9ceb7cb8898ad935200b1682a32528a"
 }

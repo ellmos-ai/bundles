@@ -46,7 +46,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "1b5293eac4c2305cb1b07be39173b4f2ccdf5c5ad36863cfd1966e9acde83fbe",
+      "content_hash": "2902b668f61f9cde0451096641fda3fefd6d2bd1190688d90ab5ed86063f078a",
       "pillar": "domain"
     },
     {
@@ -75,7 +75,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "65e316737ec787c47d87b1f52c9119e92d149925a1bb146b4f03249883d6aee8",
+      "content_hash": "3a40edd1d937a0a595ccd49d5ccd62088ac8cf6fe0d72762157005692084d4cb",
       "pillar": "memory"
     },
     {
@@ -85,7 +85,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "8bd76837b25edffe99f7b79a58f97aa56043f7331c5ff9d0c6a2ea125d555c71",
+      "content_hash": "761053652ad1d23ee3a419aa3b31e1cb36cff78e39860531b57b657ce60fca1a",
       "pillar": "control"
     },
     {
@@ -95,7 +95,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "1a10f8fd57db4d0d609c577f5a37e5c345881e0015c31f6c4b76f8f7507de363",
+      "content_hash": "cfbc5da43ab98dee37b3b7eb6bf22dd2e2f97e127359396aea06bab765ac24d3",
       "pillar": "domain"
     },
     {
@@ -105,7 +105,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "4385a96b9ce6e9a4a65bf5e9c2f99e17ecde1f8b8c0b8bdfb22472a52ead35cb",
+      "content_hash": "fe1f5deff240c6f0aaf8080dd1016e181a4bee41e72af10a35b78a5a3cca9a3b",
       "pillar": "uas"
     },
     {
@@ -115,7 +115,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "5409f7b8d71f0184668d5a3fa9b51d7dff27b84b8d663608a045e48afc79ee88",
+      "content_hash": "a3097df905e1435a5c5448aeaa34bdbd169b50b24a2c95a67002d8de84c57ffc",
       "pillar": "uas"
     },
     {
@@ -125,7 +125,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "3d698faca4ecc4205758f6650b29d05dcd50a1f2b57386e5ec93a8bf1bf9bfb4",
+      "content_hash": "773b4591af73ac51af5dfe92de4c3d8d8b9060b99559329266df79e2eb97c0a4",
       "pillar": "uas"
     },
     {
@@ -135,7 +135,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "4b6ca7cb92730d31c49bac41eaef1d539e845e111dd3c29e85a0b6e7c3caae06",
+      "content_hash": "b425032947bf86f062bb611bdbad0ed374703f7a09ad697406df1da6fd07b5d7",
       "pillar": "uas"
     },
     {
@@ -145,7 +145,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "a1786e78cc89afb33bdd74891050e2e80a129c6c5cf38900c97c0c9abea7c8be",
+      "content_hash": "909d81ad5af450ade90e0864c9ff7797e450e5b2e3a74b98f20b42e95b6c22f7",
       "pillar": "uas"
     },
     {
@@ -155,7 +155,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "9e159fcb256f6d1a12afaeac7eced5b592e70629e4150bea4987cd2c60d619d9",
+      "content_hash": "a7884f4869b929854dcba294b35dcbeac28187952fc4e187743d43edc14a31be",
       "pillar": "control"
     }
   ],
@@ -186,7 +186,7 @@
     ],
     "synthetic_meaning": "A bundle whose members are bundles. It is not a deployment unit of its own: deployment resolution expands it to its members and continues to count functional classes."
   },
-  "content_hash": "e2e0e3551f3b6617918cbcac19a74b70611e8ac48a0907e223ea077df80eed4c",
+  "content_hash": "3e6b41afdef37ba52db58bdeb0261c748dc67a55a63a2fa81201516e4135309c",
   "pillars": {
     "values": [
       "memory",
@@ -204,9 +204,9 @@
         "ellmos-knowledge-search-choice-bundle": "its role knowledge.search.default spans two pillars: GARDENER sits in memory, KnowledgeDigest in domain. A single pillar would misstate the reach."
       },
       "approval_pinned": {
-        "ellmos-knowledge-bundle": "intended pillar domain, not written: manifests/module-readme-discovery.approvals.ASUS-GEI.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval",
-        "ellmos-software-resource-tools-bundle": "intended pillar control, not written: manifests/module-readme-discovery.approvals.ASUS-GEI.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval",
-        "ellmos-dev-lifecycle-bundle": "intended pillar control, not written: manifests/module-readme-discovery.approvals.ASUS-GEI.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval"
+        "ellmos-knowledge-bundle": "intended pillar domain, not written: manifests/module-readme-discovery.approvals.redacted-host.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval",
+        "ellmos-software-resource-tools-bundle": "intended pillar control, not written: manifests/module-readme-discovery.approvals.redacted-host.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval",
+        "ellmos-dev-lifecycle-bundle": "intended pillar control, not written: manifests/module-readme-discovery.approvals.redacted-host.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval"
       },
       "synthetic": {
         "ellmos-controlroom-bundle": "spans the memory and control pillars, so no single value would be truthful"

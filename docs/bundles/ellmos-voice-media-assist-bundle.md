@@ -57,7 +57,7 @@ Grün-fähig heißt nicht veröffentlicht. Die Freigabe einer Welle ist eine aus
 | Katalog-Eintrag | [`manifests/bundles.catalog.v1.json`](../../manifests/bundles.catalog.v1.json) |
 | Funktionsvertrag | [`contracts/bundle-family-contract.v1.json`](../../contracts/bundle-family-contract.v1.json) |
 | Zusicherungsvertrag | `contract:mandatory-assurance-v1` (1.0.0) |
-| `content_hash` | `a1786e78cc89afb33bdd74891050e2e80a129c6c5cf38900c97c0c9abea7c8be` |
+| `content_hash` | `909d81ad5af450ade90e0864c9ff7797e450e5b2e3a74b98f20b42e95b6c22f7` |
 
 Der `content_hash` läuft über das Manifest ohne das Hash-Feld selbst — er ist an Ort und Stelle nachrechenbar, ohne Zusatzdatei.
 

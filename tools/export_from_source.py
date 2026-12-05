@@ -102,6 +102,9 @@ class Rules:
         # Left empty on purpose: the host name to redact is instance data and
         # comes from the contract, not from this file.
         self.host_match: str | None = None
+        # Optional shape of a host name, also from the contract: catches hosts that reach
+        # the export through names of host-scoped records, without listing each host.
+        self.host_pattern: re.Pattern[str] | None = None
         self.host_replacement = "redacted-host"
         self.path_prefixes = re.compile(r"(?!)")
         self.repository_replacement = "private composition repository"
@@ -114,6 +117,8 @@ class Rules:
                 self.excluded_files.update(rule.get("targets", []))
             elif action == "replace-value":
                 self.host_match = rule["match"]
+                if rule.get("match_pattern"):
+                    self.host_pattern = re.compile(rule["match_pattern"])
                 self.host_replacement = rule["replacement"]
             elif action == "replace-field":
                 self.repository_replacement = rule["fields"]["provenance.repository"]
@@ -137,6 +142,8 @@ class Rules:
         text = self.path_prefixes.sub("", text)                  # S7
         if self.host_match:                                      # S5
             text = text.replace(self.host_match, self.host_replacement)
+        if self.host_pattern is not None:                        # S5, by shape
+            text = self.host_pattern.sub(self.host_replacement, text)
         return text
 
 

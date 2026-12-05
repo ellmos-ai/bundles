@@ -82,7 +82,7 @@ Entscheidung des Eigentümers, und keine Automatik nimmt sie vorweg.
 | Katalog-Eintrag | [`manifests/bundles.catalog.v1.json`](../../manifests/bundles.catalog.v1.json) |
 | Funktionsvertrag | [`contracts/bundle-family-contract.v1.json`](../../contracts/bundle-family-contract.v1.json) |
 | Zusicherungsvertrag | `contract:mandatory-assurance-v1` (1.0.0) |
-| `content_hash` | `4385a96b9ce6e9a4a65bf5e9c2f99e17ecde1f8b8c0b8bdfb22472a52ead35cb` |
+| `content_hash` | `fe1f5deff240c6f0aaf8080dd1016e181a4bee41e72af10a35b78a5a3cca9a3b` |
 
 Der `content_hash` läuft über das Manifest ohne das Hash-Feld selbst — er ist also an Ort
 und Stelle nachrechenbar, ohne Zusatzdatei.

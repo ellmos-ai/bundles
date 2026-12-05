@@ -27,7 +27,7 @@
   "functional_contracts": [
     {
       "path": "contracts/bundle-family-contract.v1.json",
-      "content_hash": "679f5beb25821e1b1714cb4db1595dcce53e48aea6d6d19d3af377314bb786c4"
+      "content_hash": "1743b69052496838b26d378e8e3fe486e9ceb7cb8898ad935200b1682a32528a"
     }
   ],
   "components": [
@@ -134,5 +134,5 @@
       "overrides": {}
     }
   },
-  "content_hash": "4385a96b9ce6e9a4a65bf5e9c2f99e17ecde1f8b8c0b8bdfb22472a52ead35cb"
+  "content_hash": "fe1f5deff240c6f0aaf8080dd1016e181a4bee41e72af10a35b78a5a3cca9a3b"
 }

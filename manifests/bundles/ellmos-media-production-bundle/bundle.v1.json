@@ -175,8 +175,8 @@
       "pillar": "domain",
       "user_proposal_alias": "MEDIA HUB",
       "status": "intended-target-assignment",
-      "statement": "Declared target assignment (Soll-Zuordnung) written after confirming ellmos-media-production-bundle is no longer hash-pinned in manifests/module-readme-discovery.approvals.ASUS-GEI.v1.json; this is not a measured live host state."
+      "statement": "Declared target assignment (Soll-Zuordnung) written after confirming ellmos-media-production-bundle is no longer hash-pinned in manifests/module-readme-discovery.approvals.redacted-host.v1.json; this is not a measured live host state."
     }
   },
-  "content_hash": "1b5293eac4c2305cb1b07be39173b4f2ccdf5c5ad36863cfd1966e9acde83fbe"
+  "content_hash": "2902b668f61f9cde0451096641fda3fefd6d2bd1190688d90ab5ed86063f078a"
 }

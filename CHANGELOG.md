@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Re-exported every bundle from the current composition source. Components gained roles, functions and `provides` entries. The finance bundle gained two public account modules, and the media bundle gained a storyboard module and skill plus MediaBrain. One private finance module stays out of the projection under new strip rule S10. Page hashes and component counts follow.
 - Bundle IDs are checked as lowercase slugs; new bundles no longer carry the old name prefix.
+- `tools/export_from_source.py` honours an optional `match_pattern` on the host-name rule (S5). Host-shaped names that reach the export through file names of host-scoped source records are redacted too.
 - Run the public gate before dependency installation in CI; pin checkout/setup-python to verified full commit SHAs and disable persisted checkout credentials.
 
 ## [1.0.3] - 2026-09-19

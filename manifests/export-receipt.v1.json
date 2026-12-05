@@ -4,7 +4,7 @@
   "source_repository": "private composition repository",
   "source_commit": "5dd17df0b2baae66307de26696f8958fe00a3b2c",
   "export_contract": "contracts/github-export-projection.v1.json",
-  "export_contract_sha256": "65808eaf7f34e1986c1f4f125241e33fb4848bb2c9c06ed14a5dc653f59d3638",
+  "export_contract_sha256": "a933dce2c34c0508ffd69d26684a5b964e2dce650240e66f61cde07de75eca25",
   "rules_applied": [
     "S1",
     "S2",
@@ -106,5 +106,5 @@
     }
   ],
   "reproducibility": "Deliberately free of timestamps: re-running the export against the same source commit must produce a byte-identical result, so drift is visible.",
-  "content_hash": "126df1aa7652796b45bd9f9a6952c0c902fe8d889f0eb2d1fc2bd66c7aa5f239"
+  "content_hash": "14f609cd5402ffa398cc38f57d4ea4d8e68994f6c8de13bccf1e92dab5d1acd9"
 }
