@@ -228,7 +228,7 @@ und Hashes, öffentliche Contract- und Choice-Bundle-Pins sowie die 17 eindeutig
 symbolischer Links.
 
 Außerdem prüft es alle 14 SVG-Banner und eingebetteten Vorschauen gegen den
-eingefrorenen Generator, mit den drei katalogbelegten Säulen-/Chip-Ausnahmen aus
+eingefrorenen Generator, mit den zwei katalogbelegten Säulen-/Chip-Ausnahmen aus
 [`assets/design/README.md`](assets/design/README.md). Fehlende Säulenbelege führen zum
 Fehler; das Gate weist keine neue Säule zu und ändert kein Asset. Fehler nennen die
 relative Datei und verletzte Invariante und liefern einen Exitcode ungleich null.

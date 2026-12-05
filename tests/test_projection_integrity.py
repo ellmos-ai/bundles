@@ -220,18 +220,20 @@ def test_banner_and_preview_drift(projection: Path, surface: str) -> None:
              .get(surface, "preview SVG differs"))
 
 
-def test_three_catalog_overrides_and_no_invented_pillar() -> None:
+def test_two_catalog_overrides_and_no_invented_pillar() -> None:
     catalog = read(ROOT, CATALOG)
     manifests = {entry["id"]: read(ROOT, entry["path"]) for entry in catalog["bundles"]}
     expected = {
         "ellmos-knowledge-bundle": ["--pillar", "domain"],
-        "ellmos-media-production-bundle": ["--pillar", "domain"],
         KNOWLEDGE: ["--pillar", "domain", "--chip", "CHOICE · MEMORY + DOMAIN"],
     }
     assert {key: banner_options(key, manifests, catalog) for key in expected} == expected
     for key in expected:
         assert "pillar" not in manifests[key]
     assert banner_options("ellmos-coordination-choice-bundle", manifests, catalog) == []
+    # Once pinned by an approval, now carrying the field itself: no override any more.
+    assert manifests["ellmos-media-production-bundle"]["pillar"] == "domain"
+    assert banner_options("ellmos-media-production-bundle", manifests, catalog) == []
     catalog["pillars"]["omissions"]["approval_pinned"].pop("ellmos-knowledge-bundle")
     with pytest.raises(ValueError, match="cross-pillar evidence"):
         banner_options("ellmos-knowledge-bundle", manifests, catalog)
@@ -260,7 +262,7 @@ def test_json_inventory_is_closed(projection: Path, change: str) -> None:
         (projection / "assets/design/tokens.json").unlink()
     else:
         (projection / "contracts/unreleased.json").write_text("{}", encoding="utf-8")
-    rejected(projection, "manifests", "18 JSON documents")
+    rejected(projection, "manifests", "19 JSON documents")
 
 
 @pytest.mark.parametrize("surface", ["assets/banners", "docs/preview"])

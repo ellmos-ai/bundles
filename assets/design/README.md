@@ -96,7 +96,7 @@ for id in $(ls manifests/bundles); do
       python tools/generate_banner.py "$id" --pillar domain \
              --chip "CHOICE · MEMORY + DOMAIN" \
              --inline-into "docs/preview/$id.html" ;;
-    ellmos-knowledge-bundle|ellmos-media-production-bundle)
+    ellmos-knowledge-bundle)
       python tools/generate_banner.py "$id" --pillar domain \
              --inline-into "docs/preview/$id.html" ;;
     *)
@@ -113,7 +113,7 @@ drawn with one and checked with another reports drift that is not there.
 
 ## When a bundle has no pillar
 
-Three manifests carry no `pillar`, and a banner cannot be drawn without one — the generator
+Two manifests carry no `pillar`, and a banner cannot be drawn without one — the generator
 refuses rather than inventing a palette. The rule is that **the pillar is looked up, never
 guessed**, and the catalogue is where it is looked up: `manifests/bundles.catalog.v1.json`
 records under `pillars.omissions` why each field is absent, and the two reasons are answered
@@ -130,12 +130,14 @@ error.
 
 | Case in `pillars.omissions` | Bundles | Chip | Palette |
 |---|---|---|---|
-| `approval_pinned` — the pillar is known, the field just could not be written | `ellmos-knowledge-bundle`, `ellmos-media-production-bundle` | the pillar the catalogue names verbatim, so `DOMAIN · FRACHTWASSER` | that pillar's |
+| `approval_pinned` — the pillar is known, the field just could not be written | `ellmos-knowledge-bundle` | the pillar the catalogue names verbatim, so `DOMAIN · FRACHTWASSER` | that pillar's |
 | `hosted_and_cross_pillar` — there deliberately is none, because one value would misstate the reach | `ellmos-knowledge-search-choice-bundle` | class and reach instead: `CHOICE · MEMORY + DOMAIN`, via `--chip` | **borrowed** from the home bundle of its `default_selection` |
 
 The first case is not a guess: the catalogue writes the pillar out and says why the field is
 absent — a live approval pins the manifest hash with `default_action: deny`, so adding a field
 would silently invalidate a granted approval. The banner reads it there.
+`ellmos-media-production-bundle` was in this case too; once no approval pinned its hash any
+more, the source wrote the field, so it now takes the ordinary path with an unchanged banner.
 
 The second case is the one that needed the `--chip` flag. `ellmos-knowledge-search-choice-bundle`
 binds `knowledge.search.default`, and the catalogue states plainly that the role *spans two

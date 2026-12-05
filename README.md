@@ -223,7 +223,7 @@ choice-bundle pins, and the receipt's 17 unique public targets. Target paths mus
 inside the checkout, including resolved symbolic links.
 
 It also checks all 14 SVG banners and embedded previews against the frozen renderer,
-with the three catalog-backed pillar/chip exceptions described in
+with the two catalog-backed pillar/chip exceptions described in
 [`assets/design/README.md`](assets/design/README.md). Missing pillar evidence fails;
 the gate never assigns a new pillar or changes an asset. Errors name the relative
 file and violated invariant and exit nonzero. The unchanged released projection exits
