@@ -54,7 +54,7 @@ die lesbare Fassung davon.
 |---|---|---|---|---|
 | [<img src="../../assets/banners/ellmos-doc-handler-bundle.svg" width="330" alt="Document Handler Bundle — Frachtwasser">](ellmos-doc-handler-bundle.md) | **[Document Handler Bundle](ellmos-doc-handler-bundle.md)**<br>`ellmos-doc-handler-bundle`<br>Dokumentarbeit als Handwerk | `domain` | 11 | 2 |
 | [<img src="../../assets/banners/ellmos-knowledge-bundle.svg" width="330" alt="Knowledge Bundle — Frachtwasser, Säule abgeleitet">](ellmos-knowledge-bundle.md) | **[Knowledge Bundle](ellmos-knowledge-bundle.md)**<br>`ellmos-knowledge-bundle`<br>Wissen aufnehmen und wiederfinden<br>Säule **abgeleitet** ¹ | `platform` | 8 | 1 |
-| [<img src="../../assets/banners/ellmos-media-production-bundle.svg" width="330" alt="Media Production Bundle — Frachtwasser, Säule abgeleitet">](ellmos-media-production-bundle.md) | **[Media Production Bundle](ellmos-media-production-bundle.md)**<br>`ellmos-media-production-bundle`<br>Medien herstellen statt konsumieren<br>Säule **abgeleitet** ¹ | `domain` | 9 | 2 |
+| [<img src="../../assets/banners/ellmos-media-production-bundle.svg" width="330" alt="Media Production Bundle — Frachtwasser">](ellmos-media-production-bundle.md) | **[Media Production Bundle](ellmos-media-production-bundle.md)**<br>`ellmos-media-production-bundle`<br>Medien herstellen statt konsumieren | `domain` | 9 | 2 |
 
 ¹ Die Säule steht nicht im Manifest, sondern im Katalog: `pillars.omissions.approval_pinned` nennt
 sie und den Grund — der Manifest-Hash ist durch eine lebende Freigabe festgenagelt, ein zusätzliches
@@ -87,12 +87,11 @@ python tools/generate_banner.py <bundle-id>          # zeichnen
 python tools/generate_banner.py <bundle-id> --check  # Abweichung melden statt schreiben
 ```
 
-Die drei Bundles ohne `pillar` im Manifest brauchen die belegte Säule als Argument — sonst bricht
+Die zwei Bundles ohne `pillar` im Manifest brauchen die belegte Säule als Argument — sonst bricht
 der Generator ab, statt sich eine auszudenken:
 
 ```bash
 python tools/generate_banner.py ellmos-knowledge-bundle --pillar domain
-python tools/generate_banner.py ellmos-media-production-bundle --pillar domain
 python tools/generate_banner.py ellmos-knowledge-search-choice-bundle --pillar domain
 ```
 

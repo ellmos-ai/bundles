@@ -315,12 +315,12 @@
     Die Abgrenzung kommt vom Gegenstück her: Das <a href="ellmos-voice-media-assist-bundle.html">Voice-and-Media-Assist-Bundle</a> sagt von sich selbst <em>„Assistance, not production“</em> und verweist auf dieses Bundle als die produzierende Seite. Wer diktiert und hört, ist dort; wer herstellt, ist hier.
   </p>
   <p>
-    Der Katalog vermerkt außerdem einen Namen, der es nicht ins Manifest geschafft hat: Der Nutzervorschlag hieß <strong>MEDIA HUB</strong>. Er steht im Katalog statt im Manifest, weil dessen Hash durch eine lebende Freigabe festgenagelt ist.
+    Das Manifest vermerkt außerdem den Namen aus dem Nutzervorschlag: <strong>MEDIA HUB</strong> (<code>user_proposal_alias</code>). Früher stand er nur im Katalog, weil eine lebende Freigabe den Manifest-Hash festnagelte.
   </p>
 
   <h2>Säule: woher sie kommt</h2>
   <p>
-    Diese Säule steht <strong>nicht</strong> im Manifest, sondern im Katalog. <code>manifests/bundles.catalog.v1.json</code> führt unter <code>pillars.omissions.approval_pinned</code> wörtlich <em>„intended pillar domain, not written“</em> — und den Grund: Der Manifest-Hash ist durch eine lebende Freigabe (<code>manifests/module-readme-discovery.approvals.v1.json</code>, <code>default_action: deny</code>) festgenagelt. Ein zusätzliches Feld würde eine erteilte Freigabe stillschweigend entwerten. Der Banner nimmt die Säule also aus dem Katalog, wo sie belegt ist, statt sie zu raten — und diese Seite sagt es, statt es zu verschweigen.
+    Die Säule steht im Manifest: <code>pillar: domain</code>. Früher stand sie nur im Katalog unter <code>pillars.omissions.approval_pinned</code>, weil eine lebende Freigabe den Manifest-Hash festnagelte und ein zusätzliches Feld sie stillschweigend entwertet hätte. Seit keine Freigabe den Hash mehr pinnt, schreibt die Quelle das Feld selbst. Der Banner ist dabei bitgleich geblieben.
   </p>
 
   <h2>Das Bild: Frachtwasser</h2>
@@ -378,7 +378,7 @@
     Der <code>content_hash</code> läuft über das Manifest ohne das Hash-Feld selbst — er ist an Ort und Stelle nachrechenbar, ohne Zusatzdatei.
   </p>
   <p>
-    Das Manifest wird <strong>nicht hier gepflegt</strong>, sondern aus der privaten Kompositionsquelle projiziert (<code>tools/export_from_source.py</code>). Der Banner dagegen entsteht in diesem Repo, aus <code>assets/design/</code> heraus: <code>python tools/generate_banner.py ellmos-media-production-bundle --pillar domain</code>. <code>--check</code> statt Schreiben meldet Abweichung.
+    Das Manifest wird <strong>nicht hier gepflegt</strong>, sondern aus der privaten Kompositionsquelle projiziert (<code>tools/export_from_source.py</code>). Der Banner dagegen entsteht in diesem Repo, aus <code>assets/design/</code> heraus: <code>python tools/generate_banner.py ellmos-media-production-bundle</code>. <code>--check</code> statt Schreiben meldet Abweichung.
   </p>
 
   <footer>
