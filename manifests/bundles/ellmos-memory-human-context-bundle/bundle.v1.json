@@ -27,7 +27,7 @@
     {
       "ref": "ellmos-knowledge-search-choice-bundle",
       "path": "manifests/bundles/ellmos-knowledge-search-choice-bundle/bundle.v1.json",
-      "content_hash": "12b5181f1320404b781f73188e353ec32df748fc07d822f3509aa95a85290d8d",
+      "content_hash": "c580d620c8d010974d2cc8f3efc9534a6a39ee91848ba8fa98da79c61afee23d",
       "reason": "module:GARDENER is a declared component here and is one of the two candidates for knowledge.search.default. The mirror pointer from ellmos-knowledge-bundle is deliberately omitted: that manifest is hash-pinned by manifests/module-readme-discovery.approvals.v1.json, and a selection register must not force a re-approval."
     }
   ],
@@ -38,7 +38,11 @@
         "ref": "module:USMC",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "curated-shared-memory-facade",
+      "function": {
+        "en": "Stores curated facts, lessons learned, working notes, and session handoffs in SQLite as the bundle's curated memory facade.",
+        "de": "Speichert kuratierte Fakten, Erkenntnisse, Arbeitsnotizen und Sitzungsübergaben in SQLite als kuratierte Gedächtnisfassade des Bündels."
+      },
       "requirement": "required",
       "provides": [],
       "consumes": []
@@ -49,7 +53,11 @@
         "ref": "module:GARDENER",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "organic-cross-source-memory-index",
+      "function": {
+        "en": "Maintains the organic cross-source SQLite FTS5 memory substrate that indexes raw material and feeds the curated memory facade.",
+        "de": "Pflegt den organischen, quellenübergreifenden SQLite-FTS5-Gedächtnisindex, der Rohmaterial indiziert und die kuratierte Gedächtnisfassade speist."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -60,9 +68,15 @@
         "ref": "module:memory-hooker",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "lifecycle-memory-retrieval-hook",
+      "function": {
+        "en": "Binds local memory backends (USMC, Gardener, Markdown files) to agent lifecycle hooks to inject relevant long-term context into sessions.",
+        "de": "Bindet lokale Gedächtnisquellen (USMC, Gardener, Markdown-Dateien) an Lebenszyklus-Einhängepunkte, um relevanten Langzeitkontext in Sitzungen einzuspeisen."
+      },
       "requirement": "recommended",
-      "provides": [],
+      "provides": [
+        "provider-memory-context-binding"
+      ],
       "consumes": []
     },
     {
@@ -71,9 +85,16 @@
         "ref": "module:build-your-users-mind",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "human-preference-and-decision-context-model",
+      "function": {
+        "en": "Derives an inspectable user preference and decision-support model from interaction logs to supply human context within authorization boundaries.",
+        "de": "Leitet aus Interaktionsprotokollen ein überprüfbares Nutzerpräferenz- und Entscheidungsmodell ab, um menschlichen Kontext innerhalb der Freigabegrenzen bereitzustellen."
+      },
       "requirement": "recommended",
-      "provides": [],
+      "provides": [
+        "preference-and-decision-evidence-linkage",
+        "delegation-constrained-avatar-decision-generation"
+      ],
       "consumes": []
     },
     {
@@ -96,6 +117,7 @@
       "role": "human-context-synthesis",
       "requirement": "optional",
       "provides": [
+        "decision-options",
         "decision-context-brief"
       ],
       "consumes": [
@@ -115,7 +137,7 @@
       "overrides": {}
     }
   },
-  "content_hash": "a61c9efe8f456c6ed037ee339293ae80705101583dc7f9d174940b788f0aba06",
+  "content_hash": "18106819fc8945c55affc91720dd7ddac8efad1eed453dd20be7a16176c64953",
   "composition_notes": {
     "pair_knowledge": {
       "kind": "complementary role pair, not a selection",

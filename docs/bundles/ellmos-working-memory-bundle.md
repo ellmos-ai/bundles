@@ -59,7 +59,7 @@ Grün-fähig heißt nicht veröffentlicht. Die Freigabe einer Welle ist eine aus
 | Katalog-Eintrag | [`manifests/bundles.catalog.v1.json`](../../manifests/bundles.catalog.v1.json) |
 | Funktionsvertrag | [`contracts/bundle-family-contract.v1.json`](../../contracts/bundle-family-contract.v1.json) |
 | Zusicherungsvertrag | `contract:mandatory-assurance-v1` (1.0.0) |
-| `content_hash` | `7c6ffa90eb20dad72bf72ad254102b6fa9206751962cc0b0d8774af8cb1fc7e2` |
+| `content_hash` | `65e316737ec787c47d87b1f52c9119e92d149925a1bb146b4f03249883d6aee8` |
 
 Der `content_hash` läuft über das Manifest ohne das Hash-Feld selbst — er ist an Ort und Stelle nachrechenbar, ohne Zusatzdatei.
 
@@ -67,4 +67,4 @@ Das Manifest wird **nicht hier gepflegt**, sondern aus der privaten Kompositions
 
 ---
 
-*Teil der Banner- und Seitenserie über alle 13 Bundles — [Übersicht](README.md). Bildsprache und Regeln der Serie: [`assets/design/README.md`](../../assets/design/README.md).*
+*Teil der Banner- und Seitenserie über alle 14 Bundles — [Übersicht](README.md). Bildsprache und Regeln der Serie: [`assets/design/README.md`](../../assets/design/README.md).*

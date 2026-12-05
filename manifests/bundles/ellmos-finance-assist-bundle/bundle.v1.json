@@ -28,10 +28,48 @@
   "functional_contracts": [
     {
       "path": "contracts/bundle-family-contract.v1.json",
-      "content_hash": "2b225912b21e42afda11a086355dbf50ba63ad2876021c7a84008b5f3734d948"
+      "content_hash": "679f5beb25821e1b1714cb4db1595dcce53e48aea6d6d19d3af377314bb786c4"
     }
   ],
   "components": [
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:accounts-core",
+        "version": "588ab7d2db274621c5982a3234f2fb540627f664",
+        "repository": "private composition repository"
+      },
+      "role": "account-projection-publisher",
+      "requirement": "recommended",
+      "provides": [
+        "accounts.transit.projection"
+      ],
+      "consumes": [
+        "bach.bank-accounts.read-only-source",
+        "publisher-checkpoint-state"
+      ]
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:sqlite-transit-sync",
+        "version": "d9d517d6711fa9597c960c127cf6476f3af9d072",
+        "repository": "private composition repository"
+      },
+      "role": "account-projection-verifier",
+      "requirement": "recommended",
+      "provides": [
+        "verified-read-only-snapshot",
+        "sqlite-snapshot-export",
+        "sqlite-snapshot-import",
+        "sqlite-merge"
+      ],
+      "consumes": [
+        "accounts.transit.projection",
+        "consumer-checkpoint",
+        "reviewed-offline-horizon"
+      ]
+    },
     {
       "type": "skill",
       "ref": {
@@ -60,5 +98,5 @@
       "overrides": {}
     }
   },
-  "content_hash": "a7981f30dec611f1cf7fcb17ba0b2eefa239f954603bf75ea51156fa414d79c4"
+  "content_hash": "3d698faca4ecc4205758f6650b29d05dcd50a1f2b57386e5ec93a8bf1bf9bfb4"
 }

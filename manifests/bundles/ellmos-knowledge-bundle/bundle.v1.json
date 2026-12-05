@@ -28,7 +28,11 @@
         "ref": "module:KnowledgeDigest",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "fts5-document-knowledge-search-engine",
+      "function": {
+        "en": "Indexes and chunks documents into a portable SQLite FTS5 database to serve as the bundle's primary knowledge search engine.",
+        "de": "Indexiert und zerlegt Dokumente in einer portablen SQLite-FTS5-Datenbank als primäre Wissenssuchmaschine dieses Bündels."
+      },
       "requirement": "required",
       "provides": [],
       "consumes": []
@@ -39,7 +43,11 @@
         "ref": "module:WikiStub-Seed",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "multilingual-knowledge-stub-seed-scaffold",
+      "function": {
+        "en": "Provides a multilingual JSON knowledge-stub seed dataset and starter scaffold for structuring topic entries across domains.",
+        "de": "Stellt ein mehrsprachiges JSON-Wissens-Startgerüst und Basisdatensätze bereit, um Themeneinträge domänenübergreifend zu strukturieren."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -50,7 +58,11 @@
         "ref": "module:report-forge",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "knowledge-synthesis-report-compiler",
+      "function": {
+        "en": "Compiles retrieved knowledge and research findings into schema-bound, template-rendered Word reports.",
+        "de": "Bereitet abgerufenes Wissen und Rechercheergebnisse in schemagebundenen, vorlagenbasierten Word-Berichten auf."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -61,7 +73,11 @@
         "ref": "module:web-scraper",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "research-web-source-retrieval-tool",
+      "function": {
+        "en": "Fetches web pages and extracts online content to feed external sources into knowledge retrieval and neutral research workflows.",
+        "de": "Ruft Webseiten ab und extrahiert Online-Inhalte, um externe Quellen in Wissensabruf- und neutrale Rechercheabläufe einzuspeisen."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -72,7 +88,11 @@
         "ref": "module:project-docs-template",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "structured-project-knowledge-template",
+      "function": {
+        "en": "Maintains agent-readable project documentation templates and memory files (START, STATE, TODO, DONE) as structured local knowledge.",
+        "de": "Pflegt agentenlesbare Projektdokumentations-Vorlagen und Gedächtnisdateien (START, STATE, TODO, DONE) als strukturiertes Projektwissen."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -135,5 +155,5 @@
       "overrides": {}
     }
   },
-  "content_hash": "4e3dbf2b2e8adfb7dcd2ffbdc36fc7af98d815f9bfd40686e796e639b43e8ad9"
+  "content_hash": "9e2b8153fa1c2dd3284391509d65f19ff8a226608fd9f9cd165822e9f1f942be"
 }

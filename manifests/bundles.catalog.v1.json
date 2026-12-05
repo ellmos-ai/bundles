@@ -15,7 +15,7 @@
   "skill_identity_source": {
     "registry": "ellmos-ai/skills:registry/components.json",
     "crosswalk_path": "manifests/skills.registry.crosswalk.v1.json",
-    "crosswalk_sha256": "63987b00e18de76982816adf1fe5730c4ca589e12bff0d705950ab85602a4aae",
+    "crosswalk_sha256": "f8d2bb8f8e9b41ede6f7caabb20dc9c26ca3d299115ee9f92663b2996515cfe6",
     "binding_manifest": "manifests/component.registry.bindings.v1.json",
     "authority": "external-registry-reference"
   },
@@ -27,7 +27,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "a61c9efe8f456c6ed037ee339293ae80705101583dc7f9d174940b788f0aba06",
+      "content_hash": "18106819fc8945c55affc91720dd7ddac8efad1eed453dd20be7a16176c64953",
       "pillar": "memory"
     },
     {
@@ -37,7 +37,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "4e3dbf2b2e8adfb7dcd2ffbdc36fc7af98d815f9bfd40686e796e639b43e8ad9"
+      "content_hash": "9e2b8153fa1c2dd3284391509d65f19ff8a226608fd9f9cd165822e9f1f942be"
     },
     {
       "id": "ellmos-media-production-bundle",
@@ -46,7 +46,8 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "c9800be34d713f4b24e53ce392599d714f2e651972f9fcacefd66d01677d6dd8"
+      "content_hash": "1b5293eac4c2305cb1b07be39173b4f2ccdf5c5ad36863cfd1966e9acde83fbe",
+      "pillar": "domain"
     },
     {
       "id": "ellmos-coordination-choice-bundle",
@@ -55,7 +56,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "choice",
-      "content_hash": "4323952a7c04b8e4f4a935bf5f36c4cfec9a5220be0708a4c1549698489a8ed4",
+      "content_hash": "3b0bf8e4e280f9074c8fbe574a643f8ddcb749f7aeed33689060939e069214f2",
       "pillar": "control"
     },
     {
@@ -65,7 +66,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "choice",
-      "content_hash": "12b5181f1320404b781f73188e353ec32df748fc07d822f3509aa95a85290d8d"
+      "content_hash": "c580d620c8d010974d2cc8f3efc9534a6a39ee91848ba8fa98da79c61afee23d"
     },
     {
       "id": "ellmos-working-memory-bundle",
@@ -74,7 +75,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "7c6ffa90eb20dad72bf72ad254102b6fa9206751962cc0b0d8774af8cb1fc7e2",
+      "content_hash": "65e316737ec787c47d87b1f52c9119e92d149925a1bb146b4f03249883d6aee8",
       "pillar": "memory"
     },
     {
@@ -84,7 +85,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "ac6c116860bdadc0df52d0e1f270117808d32071cf3b6cef3f1be4dabf1d3808",
+      "content_hash": "8bd76837b25edffe99f7b79a58f97aa56043f7331c5ff9d0c6a2ea125d555c71",
       "pillar": "control"
     },
     {
@@ -94,7 +95,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "e277ed61862c627687a275150ff23393e95b08cf1d14c949dea79773081f4005",
+      "content_hash": "1a10f8fd57db4d0d609c577f5a37e5c345881e0015c31f6c4b76f8f7507de363",
       "pillar": "domain"
     },
     {
@@ -104,7 +105,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "2a1e29fdd6a2befa01beee24efbcbfc23c141fbad906c04613c1b9399209cf9c",
+      "content_hash": "4385a96b9ce6e9a4a65bf5e9c2f99e17ecde1f8b8c0b8bdfb22472a52ead35cb",
       "pillar": "uas"
     },
     {
@@ -114,7 +115,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "beadd9e51896bbe078d61adc8c3c1b8d0dbef415592c5ac2c47989fe25f43f21",
+      "content_hash": "5409f7b8d71f0184668d5a3fa9b51d7dff27b84b8d663608a045e48afc79ee88",
       "pillar": "uas"
     },
     {
@@ -124,7 +125,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "a7981f30dec611f1cf7fcb17ba0b2eefa239f954603bf75ea51156fa414d79c4",
+      "content_hash": "3d698faca4ecc4205758f6650b29d05dcd50a1f2b57386e5ec93a8bf1bf9bfb4",
       "pillar": "uas"
     },
     {
@@ -134,7 +135,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "f7d3aee4c4c18b35a38976fd34de4a7bd10efeb93b5a34ce28a6097dd03ba518",
+      "content_hash": "4b6ca7cb92730d31c49bac41eaef1d539e845e111dd3c29e85a0b6e7c3caae06",
       "pillar": "uas"
     },
     {
@@ -144,8 +145,18 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "520f794c4bc77ffaee7b05efe90b2ec90dae18c76074941b40f11a7ca169558e",
+      "content_hash": "a1786e78cc89afb33bdd74891050e2e80a129c6c5cf38900c97c0c9abea7c8be",
       "pillar": "uas"
+    },
+    {
+      "id": "ocean-local-bach-host",
+      "path": "manifests/bundles/ocean-local-bach-host/bundle.v1.json",
+      "manifest": "bundle.v1.json",
+      "visibility": "private",
+      "status": "registered",
+      "class": "platform",
+      "content_hash": "9e159fcb256f6d1a12afaeac7eced5b592e70629e4150bea4987cd2c60d619d9",
+      "pillar": "control"
     }
   ],
   "bundle_classes": {
@@ -154,6 +165,17 @@
       "domain",
       "hosted-private"
     ],
+    "ocean_eligible": [
+      "platform",
+      "domain"
+    ],
+    "independent_stack_only": [
+      "hosted-private"
+    ],
+    "product_category_aliases": {
+      "hosted-private": "proprietary"
+    },
+    "product_membership_rule": "Functional is the resolver class set, not a product-membership set. FULL OCEAN resolves only ocean_eligible classes. The legacy hosted-private class maps to proprietary and is composed by independent SPEEDBOAT manifests only.",
     "selection_register": [
       "choice"
     ],
@@ -164,7 +186,7 @@
     ],
     "synthetic_meaning": "A bundle whose members are bundles. It is not a deployment unit of its own: deployment resolution expands it to its members and continues to count functional classes."
   },
-  "content_hash": "3f8ba895c381b35d2b4262527d4b00a3cc055ee358e19386240d0082285764eb",
+  "content_hash": "e2e0e3551f3b6617918cbcac19a74b70611e8ac48a0907e223ea077df80eed4c",
   "pillars": {
     "values": [
       "memory",
@@ -177,29 +199,20 @@
     "class_relation": "class says what kind of unit a bundle is (functional or selection register); pillar says which family it belongs to. Both are independent.",
     "omissions": {
       "hosted_and_cross_pillar": {
-        "ellmos-multitenancy-bundle": "hosted-private class is orthogonal to the four pillars",
-        "ellmos-saas-operations-bundle": "hosted-private class is orthogonal to the four pillars",
+        "ellmos-multitenancy-bundle": "legacy hosted-private class maps to proprietary, belongs to SPEEDBOAT, and is orthogonal to the four OCEAN pillars",
+        "ellmos-saas-operations-bundle": "legacy hosted-private class maps to proprietary, belongs to SPEEDBOAT, and is orthogonal to the four OCEAN pillars",
         "ellmos-knowledge-search-choice-bundle": "its role knowledge.search.default spans two pillars: GARDENER sits in memory, KnowledgeDigest in domain. A single pillar would misstate the reach."
       },
       "approval_pinned": {
-        "ellmos-knowledge-bundle": "intended pillar domain, not written: manifests/module-readme-discovery.approvals.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval",
-        "ellmos-media-production-bundle": "intended pillar domain, not written: manifests/module-readme-discovery.approvals.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval",
-        "ellmos-software-resource-tools-bundle": "intended pillar control, not written: manifests/module-readme-discovery.approvals.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval",
-        "ellmos-dev-lifecycle-bundle": "intended pillar control, not written: manifests/module-readme-discovery.approvals.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval",
-        "ellmos-sync-federation-bundle": "intended pillar memory, not written: manifests/module-readme-discovery.approvals.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval"
+        "ellmos-knowledge-bundle": "intended pillar domain, not written: manifests/module-readme-discovery.approvals.ASUS-GEI.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval",
+        "ellmos-software-resource-tools-bundle": "intended pillar control, not written: manifests/module-readme-discovery.approvals.ASUS-GEI.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval",
+        "ellmos-dev-lifecycle-bundle": "intended pillar control, not written: manifests/module-readme-discovery.approvals.ASUS-GEI.v1.json pins this manifest's content hash with default_action deny and the pin is live, so adding a field would silently invalidate a granted approval"
       },
       "synthetic": {
         "ellmos-controlroom-bundle": "spans the memory and control pillars, so no single value would be truthful"
-      },
-      "pinned_content_not_written": {
-        "ellmos-sync-federation-bundle": "SYSTEM-SYNC-HUB would additionally carry module:mac-backup as its BACKUP OPTIONS member. Not written: the manifest hash is pinned by a live approval with default_action deny. mac-backup exists as catalog module in .MODULES/.SYNC."
       }
     },
     "contract": "contracts/bundle-family-contract.v1.json",
-    "aliases_on_pinned_manifests": {
-      "ellmos-sync-federation-bundle": "user proposal name SYSTEM-SYNC-HUB, recorded here because the manifest hash is pinned by a live approval and must not be written to",
-      "ellmos-media-production-bundle": "user proposal name MEDIA HUB, recorded here because the manifest hash is pinned by a live approval and must not be written to"
-    },
     "role_pair_model": {
       "decision": "Operator decision 2026-08-07",
       "statement": "Two component pairs the user described as one multi-select are modelled as complementary role pairs, not as choice groups: task-master with ticket-master (tasks.default and the new tickets.capture) and USMC with GARDENER (memory.curated and memory.organic). Each role keeps minimum 0 and maximum 1, so 'both, one or neither' follows from how many roles a deployment fills.",

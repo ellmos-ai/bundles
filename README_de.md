@@ -10,7 +10,7 @@ Die Rezept-Schicht des ellmos-Ökosystems: Bundle-Manifeste, Kataloge und Kompos
 [![Code-Stil: ruff](https://img.shields.io/badge/Code--Stil-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Tests: pytest](https://img.shields.io/badge/Tests-pytest-blue.svg)](tests)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green.svg)](LICENSE)
-[![Bundles: 13](https://img.shields.io/badge/Bundles-13%20Manifeste-informational.svg)](manifests/bundles.catalog.v1.json)
+[![Bundles: 14](https://img.shields.io/badge/Bundles-14%20Manifeste-informational.svg)](manifests/bundles.catalog.v1.json)
 [![Schema: v1](https://img.shields.io/badge/Schema-ellmos.bundle.v1-blueviolet.svg)](contracts/bundle-family-contract.v1.json)
 [![Status: Öffentliche Freigabe](https://img.shields.io/badge/Status-%C3%96ffentliche%20Freigabe-success.svg)](README_de.md#zuerst-lesen-was-ein-bundle-ist-und-was-nicht)
 [![llms.txt](https://img.shields.io/badge/llms.txt-bereit-blue.svg)](llms.txt)
@@ -58,7 +58,7 @@ dieser Veröffentlichung und kein Beiwerk.
 
 ## Was heute darin liegt
 
-13 Bundles in zwei Ringen. Von jedem einzelnen ist jede Komponente heute öffentlich verfügbar,
+14 Bundles: zwei Ringe und ein Host. Von jedem einzelnen ist jede Komponente heute öffentlich verfügbar,
 auch die optionalen — das ist das Aufnahmekriterium.
 
 **Ring 1 — der Funktionskern.** Das Minimum, das zusammen ein arbeitsfähiges System ergibt:
@@ -77,15 +77,22 @@ Gedächtnis kurz und lang, Zugang zu einem Agenten, Auswahlwissen, Wissensbescha
 | Bundle | Klasse | Säule | Komponenten |
 |---|---|---|---|
 | `ellmos-doc-handler-bundle` | domain | domain | 11 |
-| `ellmos-media-production-bundle` | domain | — | 7 |
+| `ellmos-media-production-bundle` | domain | — | 9 |
 | `ellmos-daily-life-bundle` | domain | uas | 6 |
 | `ellmos-voice-media-assist-bundle` | domain | uas | 3 |
 | `ellmos-health-assist-bundle` | domain | uas | 2 |
 | `ellmos-briefing-bundle` | domain | uas | 1 |
-| `ellmos-finance-assist-bundle` | domain | uas | 1 |
+| `ellmos-finance-assist-bundle` | domain | uas | 3 |
 | `ellmos-knowledge-search-choice-bundle` | choice | — | 1 |
 
-Zusammen 60 Komponenten-Belegungen. `manifests/bundles.catalog.v1.json` ist das Register.
+**Host — wo die Ringe laufen.** Der lokale Host eines OCEAN-Systems in der BACH-Ausgabe. Eine Komposition
+verbindet ihre Fähigkeits-Bundles mit genau einem Host.
+
+| Bundle | Klasse | Säule | Komponenten | Was es trägt |
+|---|---|---|---|---|
+| `ocean-local-bach-host` | platform | control | 3 | die BACH-Laufzeit und die gemeinsame Bedienoberfläche, die sie ausliefert |
+
+Zusammen 67 Komponenten-Belegungen. `manifests/bundles.catalog.v1.json` ist das Register.
 
 **Was bewusst fehlt:** Bundles, deren Komponenten noch nicht alle öffentlich sind. Ein Rezept, dem
 man die Alternativen wegkürzt, damit es publizierbar wird, verliert genau den Seed, der es
@@ -142,7 +149,7 @@ Der Rollout ist inkrementell, kein Big Bang. Ein Bundle geht grün, wenn jede se
 
 | | |
 |---|---|
-| Bundles grün-fähig | **13** |
+| Bundles grün-fähig | **14** |
 | Blockiert durch nicht-öffentliche Komponenten | 17 weitere Bundles |
 | Größter Einzelhebel | am 2026-08-08 weitgehend aufgelöst — drei der vier Repositories sind öffentlich; allein `ellmos-core` blockiert noch drei Bundles |
 
@@ -212,15 +219,15 @@ Quelle sind nicht erforderlich:
 python -I -S tools/validate_projection.py
 ```
 
-Dieses rein lesende Gate parst alle 18 öffentlichen JSON-Dokumente und prüft die 17
+Dieses rein lesende Gate parst alle 19 öffentlichen JSON-Dokumente und prüft die 18
 deklarierten kanonischen SHA-256-Hashes: UTF-8-JSON, sortierte Schlüssel, kompakte
 Trennzeichen und nur das eigene `content_hash` des Dokuments entfernt. Verschachtelte
-Hashes bleiben Referenz-Pins. Es prüft die 13 Katalogeinträge gegen Manifestpfade, IDs
-und Hashes, öffentliche Contract- und Choice-Bundle-Pins sowie die 16 eindeutigen
+Hashes bleiben Referenz-Pins. Es prüft die 14 Katalogeinträge gegen Manifestpfade, IDs
+und Hashes, öffentliche Contract- und Choice-Bundle-Pins sowie die 17 eindeutigen
 öffentlichen Receipt-Ziele. Zielpfade müssen im Checkout bleiben, auch nach Auflösung
 symbolischer Links.
 
-Außerdem prüft es alle 13 SVG-Banner und eingebetteten Vorschauen gegen den
+Außerdem prüft es alle 14 SVG-Banner und eingebetteten Vorschauen gegen den
 eingefrorenen Generator, mit den drei katalogbelegten Säulen-/Chip-Ausnahmen aus
 [`assets/design/README.md`](assets/design/README.md). Fehlende Säulenbelege führen zum
 Fehler; das Gate weist keine neue Säule zu und ändert kein Asset. Fehler nennen die
@@ -234,12 +241,12 @@ Das Gate prüft ihr Format und die öffentlichen Ziele, ohne `source_path` oder 
 privaten Exportvertrag aufzulösen. Es belegt öffentliche interne Konsistenz und
 reproduzierbare Banner; Quellauthentizität, vollständige Bereinigung und private
 Kompositionssemantik bleiben den Quellprüfungen vorbehalten. Der feste Bestand von
-18/13/16 erfasst diese freigegebene Projektion und erlaubt keine Veröffentlichung
+19/14/17 erfasst diese freigegebene Projektion und erlaubt keine Veröffentlichung
 weiterer Rezepte.
 
 ## Banner & Seiten
 
-**Status: Die Serie steht.** Alle 13 Bundles haben einen Banner, eine deutsche Seite und eine
+**Status: Die Serie steht.** Alle 14 Bundles haben einen Banner, eine deutsche Seite und eine
 in sich geschlossene lokale Vorschau. Das Design wurde am Piloten
 (`ellmos-daily-life-bundle`) abgenommen und ist seitdem eingefroren: Paletten, Template und
 Generator bewegen sich nicht mehr, die Serie ergänzt nur noch Szenen und schleift über den
@@ -262,6 +269,7 @@ gruppiert, mit allen Bannern darin.
 <p>
   <a href="docs/bundles/ellmos-agents-bundle.md"><img src="assets/banners/ellmos-agents-bundle.svg" width="404" alt="Agents Bundle — Klarwasser"></a>
   <a href="docs/bundles/ellmos-coordination-choice-bundle.md"><img src="assets/banners/ellmos-coordination-choice-bundle.svg" width="404" alt="Coordination Choice Bundle — Klarwasser"></a>
+  <a href="docs/bundles/ocean-local-bach-host.md"><img src="assets/banners/ocean-local-bach-host.svg" width="404" alt="OCEAN Local BACH Host — Klarwasser"></a>
 </p>
 
 **Hafen — `uas`**

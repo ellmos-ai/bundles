@@ -69,5 +69,5 @@ The full consuming system is `open-ocean`, a separate repository, kept apart
 so that a recipe available today never implies a system that is not built
 yet. Bundles whose components are not all public are deliberately absent
 rather than shipped with their alternatives trimmed away. This index
-describes the 13 bundles currently in the projection; it is not the full
+describes the 14 bundles currently in the projection; it is not the full
 catalogue the private source repository holds.

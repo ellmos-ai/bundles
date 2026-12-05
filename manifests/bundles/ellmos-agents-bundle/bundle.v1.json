@@ -28,7 +28,7 @@
   "functional_contracts": [
     {
       "path": "contracts/bundle-family-contract.v1.json",
-      "content_hash": "2b225912b21e42afda11a086355dbf50ba63ad2876021c7a84008b5f3734d948"
+      "content_hash": "679f5beb25821e1b1714cb4db1595dcce53e48aea6d6d19d3af377314bb786c4"
     }
   ],
   "components": [
@@ -38,7 +38,11 @@
         "ref": "module:companion-for-agy",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "local-agy-cli-companion-adapter",
+      "function": {
+        "en": "Wraps the local Antigravity/Gemini CLI in a PTY subprocess so autonomous agents can invoke Gemini and capture responses.",
+        "de": "Kapselt das lokale Antigravity-/Gemini-CLI in einem PTY-Subprozess, damit autonome Agenten Gemini aufrufen und Antworten erfassen können."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -154,5 +158,5 @@
       "overrides": {}
     }
   },
-  "content_hash": "ac6c116860bdadc0df52d0e1f270117808d32071cf3b6cef3f1be4dabf1d3808"
+  "content_hash": "8bd76837b25edffe99f7b79a58f97aa56043f7331c5ff9d0c6a2ea125d555c71"
 }

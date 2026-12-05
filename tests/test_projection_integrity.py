@@ -58,7 +58,7 @@ def test_offline_stdlib_gate_and_read_only_inventory(projection: Path) -> None:
               for p in projection.rglob("*") if p.is_file()}
     result = run_gate(projection)
     assert result.returncode == 0, result.stderr
-    assert "json=18, hashes=17, catalog=13, receipt_targets=16, banners=13, previews=13" in result.stdout
+    assert "json=19, hashes=18, catalog=14, receipt_targets=17, banners=14, previews=14" in result.stdout
     after = {p.relative_to(projection): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in projection.rglob("*") if p.is_file()}
     assert before == after

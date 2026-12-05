@@ -1,0 +1,92 @@
+{
+  "schema": "ellmos.bundle.v1",
+  "id": "ocean-local-bach-host",
+  "version": "1.0.0",
+  "status": "registered",
+  "lifecycle": "draft",
+  "authority": {
+    "kind": "declarative-shadow",
+    "runtime_authority": false
+  },
+  "provenance": {
+    "source_plan": "plan:v4-master",
+    "repository": "private composition repository",
+    "derived_from": "OCEAN preview composition ocean-local-bach-public-ring1 (preview fixture, cleaned: generic host, no instance values)"
+  },
+  "display_name": "OCEAN Local BACH Host",
+  "purpose": [
+    "The local host of an OCEAN system in its BACH edition: the BACH runtime that runs agents, workers and the task store, plus the shared operator GUI it serves.",
+    "Generic on purpose: it names no machine, path or account. Which host carries it and where the runtime lives is instance data of the composition that uses the bundle."
+  ],
+  "visibility": "private",
+  "pillar": "control",
+  "assurance_contract": {
+    "ref": "contract:mandatory-assurance-v1",
+    "version": "1.0.0"
+  },
+  "functional_contracts": [
+    {
+      "path": "contracts/bundle-family-contract.v1.json",
+      "content_hash": "679f5beb25821e1b1714cb4db1595dcce53e48aea6d6d19d3af377314bb786c4"
+    }
+  ],
+  "components": [
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:bach",
+        "version": "v4-shadow"
+      },
+      "role": "local-agent-host-runtime",
+      "function": {
+        "en": "Runs the local agent system: chat and background workers, task store, scheduler and the authenticated control API the GUI talks to.",
+        "de": "Betreibt das lokale Agentensystem: Chat- und Hintergrund-Worker, Aufgabenspeicher, Planer und die authentifizierte Steuer-API, mit der die Oberfläche spricht."
+      },
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:ellmos-system-gui",
+        "version": "v4-shadow"
+      },
+      "role": "shared-operator-gui-distribution",
+      "function": {
+        "en": "The static operator GUI distribution the host serves; backend adapters, authentication and state stay with the host runtime.",
+        "de": "Die statische Bedienoberfläche, die der Host ausliefert; Backend-Anbindung, Anmeldung und Zustand bleiben bei der Host-Laufzeit."
+      },
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "skill",
+      "ref": {
+        "ref": "skill:system-onboarding",
+        "version": "registry-current"
+      },
+      "role": "host-onboarding",
+      "requirement": "recommended",
+      "provides": [
+        "verified-onboarding-receipt",
+        "sanitized-sync-receipt"
+      ],
+      "consumes": [
+        "canonical-authorities"
+      ]
+    }
+  ],
+  "composition_notes": {
+    "host_binding": "The BACH runtime is not a module registry record; a composition binds it to its own source, for example as bundled source next to the recipe. The GUI resolves through the module registry and is pinned by the composition to a published release."
+  },
+  "profiles": {
+    "full": {
+      "include": [],
+      "exclude": [],
+      "overrides": {}
+    }
+  },
+  "content_hash": "9e159fcb256f6d1a12afaeac7eced5b592e70629e4150bea4987cd2c60d619d9"
+}
