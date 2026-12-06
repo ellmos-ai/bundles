@@ -44,15 +44,15 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ellmos-ai/bundles"
-Repository = "https://github.com/ellmos-ai/bundles.git"
-Issues = "https://github.com/ellmos-ai/bundles/issues"
-Documentation = "https://github.com/ellmos-ai/bundles#readme"
-Changelog = "https://github.com/ellmos-ai/bundles/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/open201miles/201miles-bundles"
+Repository = "https://github.com/open201miles/201miles-bundles.git"
+Issues = "https://github.com/open201miles/201miles-bundles/issues"
+Documentation = "https://github.com/open201miles/201miles-bundles#readme"
+Changelog = "https://github.com/open201miles/201miles-bundles/blob/main/CHANGELOG.md"
 Organization = "https://github.com/ellmos-ai"
-"LLM Ready" = "https://github.com/ellmos-ai/bundles/blob/main/llms.txt"
-"Security Policy" = "https://github.com/ellmos-ai/bundles/blob/main/SECURITY.md"
-"Marketing Log" = "https://github.com/ellmos-ai/bundles/blob/main/MARKETING-LOG.txt"
+"LLM Ready" = "https://github.com/open201miles/201miles-bundles/blob/main/llms.txt"
+"Security Policy" = "https://github.com/open201miles/201miles-bundles/blob/main/SECURITY.md"
+"Marketing Log" = "https://github.com/open201miles/201miles-bundles/blob/main/MARKETING-LOG.txt"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

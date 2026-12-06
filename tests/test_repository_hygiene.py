@@ -155,7 +155,7 @@ def test_marketing_log_structure() -> None:
     assert "Value Proposition" in content
     assert "Target Audience" in content
     assert "Discoverability & SEO-Keywords" in content
-    assert "ellmos-ai/bundles" in content
+    assert "open201miles/201miles-bundles" in content
 
 
 def test_llms_txt_structure() -> None:
@@ -164,7 +164,7 @@ def test_llms_txt_structure() -> None:
     assert llms_path.is_file(), "llms.txt must exist"
     content = llms_path.read_text(encoding="utf-8")
     assert "## Last-checked: 2026-09-19" in content
-    assert "Canonical repository: https://github.com/ellmos-ai/bundles" in content
+    assert "Canonical repository: https://github.com/open201miles/201miles-bundles" in content
     assert "SECURITY.md" in content
     assert "MARKETING-LOG.txt" in content
 

@@ -1,5 +1,5 @@
 # MARKETING-LOG — BUNDLES (ellmos Ecosystem Recipe Layer)
-# Stand: 2026-09-14 | Repository: ellmos-ai/bundles | Lizenz: MIT
+# Stand: 2026-09-14 | Repository: open201miles/201miles-bundles | Lizenz: MIT
 
 ## 1. Positionierung & Kernnutzen (Value Proposition)
 

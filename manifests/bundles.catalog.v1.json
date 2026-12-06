@@ -13,7 +13,7 @@
     "repository": "private composition repository"
   },
   "skill_identity_source": {
-    "registry": "ellmos-ai/skills:registry/components.json",
+    "registry": "open201miles/skills:registry/components.json",
     "crosswalk_path": "manifests/skills.registry.crosswalk.v1.json",
     "crosswalk_sha256": "f8d2bb8f8e9b41ede6f7caabb20dc9c26ca3d299115ee9f92663b2996515cfe6",
     "binding_manifest": "manifests/component.registry.bindings.v1.json",

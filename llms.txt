@@ -2,7 +2,7 @@
 
 # bundles
 
-Canonical repository: https://github.com/ellmos-ai/bundles
+Canonical repository: https://github.com/open201miles/201miles-bundles
 
 ## Status
 
