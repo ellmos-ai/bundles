@@ -27,7 +27,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "18106819fc8945c55affc91720dd7ddac8efad1eed453dd20be7a16176c64953",
+      "content_hash": "23e2fa8a6c3f1d96d6bb754ff9ba301f62916ebd0d3abd0f517bfb5d058a7c49",
       "pillar": "memory"
     },
     {
@@ -56,7 +56,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "choice",
-      "content_hash": "3b0bf8e4e280f9074c8fbe574a643f8ddcb749f7aeed33689060939e069214f2",
+      "content_hash": "282e3b17b31efa7fef9250c5825139667393b9e3347d42c171f0525150d50e27",
       "pillar": "control"
     },
     {
@@ -66,7 +66,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "choice",
-      "content_hash": "c580d620c8d010974d2cc8f3efc9534a6a39ee91848ba8fa98da79c61afee23d"
+      "content_hash": "9166b4b2a6c7046a10c5c5f98d2fa0968f0703c322cec648dd49853b2da97327"
     },
     {
       "id": "ellmos-working-memory-bundle",
@@ -75,7 +75,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "3a40edd1d937a0a595ccd49d5ccd62088ac8cf6fe0d72762157005692084d4cb",
+      "content_hash": "332aed483d3784669a2dfe053a7927affe06d15c09cce69310ed27cde7f7bfef",
       "pillar": "memory"
     },
     {
@@ -85,7 +85,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "761053652ad1d23ee3a419aa3b31e1cb36cff78e39860531b57b657ce60fca1a",
+      "content_hash": "b80d3639246c36627b594cbbaef9d09a806cac5f498031bef4d2ee4cd81d26ef",
       "pillar": "control"
     },
     {
@@ -95,7 +95,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "cfbc5da43ab98dee37b3b7eb6bf22dd2e2f97e127359396aea06bab765ac24d3",
+      "content_hash": "a46775e961ac7d622efb57ebc08fb5e15826d1c74a9b277079db1ffc6dccaa1b",
       "pillar": "domain"
     },
     {
@@ -105,7 +105,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "fe1f5deff240c6f0aaf8080dd1016e181a4bee41e72af10a35b78a5a3cca9a3b",
+      "content_hash": "6a8cd1b96806845459cf897391546c025c5f7e4142c84d59fc1e44ef549f7e71",
       "pillar": "uas"
     },
     {
@@ -115,7 +115,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "a3097df905e1435a5c5448aeaa34bdbd169b50b24a2c95a67002d8de84c57ffc",
+      "content_hash": "bc5a021aad5df720b3004c10ae5dc162da31d5532a41556705a2cb279ca4f3a9",
       "pillar": "uas"
     },
     {
@@ -125,7 +125,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "773b4591af73ac51af5dfe92de4c3d8d8b9060b99559329266df79e2eb97c0a4",
+      "content_hash": "c757c7d0d0651f88e9c3f230ead2553909f2aee72331aa8fbae2ac7e7302d829",
       "pillar": "uas"
     },
     {
@@ -135,7 +135,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "b425032947bf86f062bb611bdbad0ed374703f7a09ad697406df1da6fd07b5d7",
+      "content_hash": "0a34cdec43137e202e05a4e50ed7cc7087271251575b4de316584c461e06b491",
       "pillar": "uas"
     },
     {
@@ -145,7 +145,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "domain",
-      "content_hash": "909d81ad5af450ade90e0864c9ff7797e450e5b2e3a74b98f20b42e95b6c22f7",
+      "content_hash": "16416976b8e4844d77a4e161908d50fe079274b2d50aa5381cb27196a01ac8fa",
       "pillar": "uas"
     },
     {
@@ -155,7 +155,7 @@
       "visibility": "private",
       "status": "registered",
       "class": "platform",
-      "content_hash": "a7884f4869b929854dcba294b35dcbeac28187952fc4e187743d43edc14a31be",
+      "content_hash": "e3713f03d82dccd584fd1e57a36246533f1ae686e249f6b23bbda2cc0cbd134b",
       "pillar": "control"
     }
   ],
@@ -186,7 +186,7 @@
     ],
     "synthetic_meaning": "A bundle whose members are bundles. It is not a deployment unit of its own: deployment resolution expands it to its members and continues to count functional classes."
   },
-  "content_hash": "a727fffb2864bdb025593db7787ec05c9391efe76ee76d06e062e0c6d571d06e",
+  "content_hash": "157f096588066e7c78494abaf4eb070481a59741a03b27ffa1e8174342a4e612",
   "pillars": {
     "values": [
       "memory",
