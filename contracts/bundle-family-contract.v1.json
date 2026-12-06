@@ -64,7 +64,7 @@
         "rejected_alternative": {
           "option": "component entry with type 'bundle' inside components[]",
           "rejected_because": "COMPONENT_TYPES in the pinned canonical resolver is a closed enum without 'bundle' (system-explorer@b3e1986b24085d4b0083facbdc38c06cb633ba05, contracts.COMPONENT_TYPES). A bundle-typed component would make the manifest fail contract validation.",
-          "upstream_step_required_before_reconsidering": "extend COMPONENT_TYPES and COMPONENT_REF_PREFIXES in ellmos-ai/system-explorer, then repin contracts/component-registry-resolution-contract.v1.json"
+          "upstream_step_required_before_reconsidering": "extend COMPONENT_TYPES and COMPONENT_REF_PREFIXES in open201miles/system-explorer, then repin contracts/component-registry-resolution-contract.v1.json"
         },
         "flat_resolution_rule": "A synthetic bundle must stay resolvable to a flat component list: expand each bundle_ref, apply the choices, merge duplicates. The reference never blocks the fallback to smaller build units."
       }
@@ -95,5 +95,5 @@
       "a bundle does not reference itself, directly or through a cycle"
     ]
   },
-  "content_hash": "1743b69052496838b26d378e8e3fe486e9ceb7cb8898ad935200b1682a32528a"
+  "content_hash": "e698a020d012b0c529522d2d075d9cf3d05d555850e6229e40556e434eb53325"
 }

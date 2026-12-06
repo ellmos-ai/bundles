@@ -26,7 +26,7 @@
   "functional_contracts": [
     {
       "path": "contracts/choice-bundle-contract.v1.json",
-      "content_hash": "0566fcfe3bedb31e05f7f96b8779489cb35ae2657f8806cadf000904381106d9"
+      "content_hash": "43ecb86f95de4578926a91e68964bfcc5c468fc3dc36cee5fee6842e70e0365c"
     }
   ],
   "components": [
@@ -162,5 +162,5 @@
       }
     }
   },
-  "content_hash": "3b0bf8e4e280f9074c8fbe574a643f8ddcb749f7aeed33689060939e069214f2"
+  "content_hash": "282e3b17b31efa7fef9250c5825139667393b9e3347d42c171f0525150d50e27"
 }

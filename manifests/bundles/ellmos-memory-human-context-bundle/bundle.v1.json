@@ -27,7 +27,7 @@
     {
       "ref": "ellmos-knowledge-search-choice-bundle",
       "path": "manifests/bundles/ellmos-knowledge-search-choice-bundle/bundle.v1.json",
-      "content_hash": "c580d620c8d010974d2cc8f3efc9534a6a39ee91848ba8fa98da79c61afee23d",
+      "content_hash": "9166b4b2a6c7046a10c5c5f98d2fa0968f0703c322cec648dd49853b2da97327",
       "reason": "module:GARDENER is a declared component here and is one of the two candidates for knowledge.search.default. The mirror pointer from ellmos-knowledge-bundle is deliberately omitted: that manifest is hash-pinned by manifests/module-readme-discovery.approvals.v1.json, and a selection register must not force a re-approval."
     }
   ],
@@ -137,7 +137,7 @@
       "overrides": {}
     }
   },
-  "content_hash": "18106819fc8945c55affc91720dd7ddac8efad1eed453dd20be7a16176c64953",
+  "content_hash": "23e2fa8a6c3f1d96d6bb754ff9ba301f62916ebd0d3abd0f517bfb5d058a7c49",
   "composition_notes": {
     "pair_knowledge": {
       "kind": "complementary role pair, not a selection",

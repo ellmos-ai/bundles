@@ -34,6 +34,6 @@
 If you discover a security vulnerability or integrity hazard in `bundles`:
 
 1. **Do not open a public issue.**
-2. Report the vulnerability privately via GitHub Security Advisories at [https://github.com/ellmos-ai/bundles/security/advisories](https://github.com/ellmos-ai/bundles/security/advisories) or directly to the repository maintainers.
+2. Report the vulnerability privately via GitHub Security Advisories at [https://github.com/open201miles/201miles-bundles/security/advisories](https://github.com/open201miles/201miles-bundles/security/advisories) or directly to the repository maintainers.
 3. Include detailed steps to reproduce, affected manifests or tools, and observed behavior.
 4. Reports are acknowledged within **48 hours**, and resolutions will be coordinated prior to publication.

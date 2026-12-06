@@ -71,7 +71,7 @@
     "rejected_alternative": {
       "option": "component entry with type 'bundle' inside components[]",
       "rejected_because": "COMPONENT_TYPES in the pinned canonical resolver is a closed enum without 'bundle' (system-explorer@b3e1986b24085d4b0083facbdc38c06cb633ba05, contracts.COMPONENT_TYPES). A bundle-typed component would make every affected manifest fail contract validation.",
-      "upstream_step_required_before_reconsidering": "extend COMPONENT_TYPES and COMPONENT_REF_PREFIXES in ellmos-ai/system-explorer, then repin contracts/component-registry-resolution-contract.v1.json",
+      "upstream_step_required_before_reconsidering": "extend COMPONENT_TYPES and COMPONENT_REF_PREFIXES in open201miles/system-explorer, then repin contracts/component-registry-resolution-contract.v1.json",
       "current_substitute": "choice_bundle_refs"
     }
   },
@@ -139,5 +139,5 @@
       "choice_bundle_refs resolve to an existing manifest of catalog class choice"
     ]
   },
-  "content_hash": "0566fcfe3bedb31e05f7f96b8779489cb35ae2657f8806cadf000904381106d9"
+  "content_hash": "43ecb86f95de4578926a91e68964bfcc5c468fc3dc36cee5fee6842e70e0365c"
 }
