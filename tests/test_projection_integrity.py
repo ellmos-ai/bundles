@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.export_from_source import canonical_hash, repin
+from tools.export_from_source import Rules, canonical_hash, repin
 from tools.validate_projection import banner_options, canonical_digest, public_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,6 +62,14 @@ def test_offline_stdlib_gate_and_read_only_inventory(projection: Path) -> None:
     after = {p.relative_to(projection): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in projection.rglob("*") if p.is_file()}
     assert before == after
+
+
+def test_replace_terms_rule_redacts_the_listed_names_only() -> None:
+    # The real term list lives in the private contract; this checks the mechanism.
+    rule = {"id": "T", "action": "replace-terms", "terms": ["NAME-A", "name-b"], "replacement": "redacted-product"}
+    rules = Rules({"export_scope": {"bundles": []}, "strip_rules": [rule]})
+    text = rules.rewrite_text("NAME-A uses name-b, not NAME-B")
+    assert text == "redacted-product uses redacted-product, not NAME-B"
 
 
 def test_canonical_unicode_vector_preserves_nested_pin() -> None:

@@ -110,6 +110,9 @@ class Rules:
         self.repository_replacement = "private composition repository"
         self.repository_fields: set[str] = {"repository"}
         self.strip_keys: set[str] = set()
+        # Internal product names, also listed in the contract only.
+        self.terms: re.Pattern[str] | None = None
+        self.terms_replacement = "redacted-product"
 
         for rule in contract["strip_rules"]:
             action = rule["action"]
@@ -131,6 +134,10 @@ class Rules:
                 }
             elif action == "strip-field":
                 self.strip_keys.update(rule["fields"])
+            elif action == "replace-terms":
+                if rule["terms"]:
+                    self.terms = re.compile("|".join(map(re.escape, rule["terms"])))
+                self.terms_replacement = rule["replacement"]
             elif action == "rewrite-path":
                 match = rule["match"]
                 prefixes = [match] if isinstance(match, str) else list(match)
@@ -144,6 +151,8 @@ class Rules:
             text = text.replace(self.host_match, self.host_replacement)
         if self.host_pattern is not None:                        # S5, by shape
             text = self.host_pattern.sub(self.host_replacement, text)
+        if self.terms is not None:                               # S11
+            text = self.terms.sub(self.terms_replacement, text)
         return text
 
 
