@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.export_from_source import Rules, canonical_hash, repin
+from tools.export_from_source import Rules, canonical_hash, leaked_terms, repin
 from tools.validate_projection import banner_options, canonical_digest, public_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +70,26 @@ def test_replace_terms_rule_redacts_the_listed_names_only() -> None:
     rules = Rules({"export_scope": {"bundles": []}, "strip_rules": [rule]})
     text = rules.rewrite_text("NAME-A uses name-b, not NAME-B")
     assert text == "redacted-product uses redacted-product, not NAME-B"
+    # The gate on the finished text sees what transform skips, such as a term used as a JSON key.
+    assert leaked_terms({"a.json": '{"NAME-A": 1}', "b.json": "{}"}, rules) == ["a.json"]
+
+
+def test_projection_carries_no_internal_product_terms() -> None:
+    # One list: the private source contract. The public CI cannot read it, so the test needs the source.
+    source = os.environ.get("BUNDLES_SOURCE")
+    if not source:
+        pytest.skip("BUNDLES_SOURCE not set; the term list lives in the private source contract")
+    contract = json.loads((Path(source) / "contracts/github-export-projection.v1.json").read_text(encoding="utf-8"))
+    terms = [t for rule in contract["strip_rules"] if rule["action"] == "replace-terms" for t in rule["terms"]]
+    assert terms, "the source contract lists no internal product terms"
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=True).stdout
+    hits = []
+    for rel in filter(None, tracked.decode("utf-8").split("\0")):
+        path = ROOT / rel
+        if path.is_file():
+            text = path.read_bytes().decode("utf-8", errors="ignore")
+            hits += [f"{rel}: {t}" for t in terms if t in text]
+    assert not hits, f"internal product terms in the projection: {hits}"
 
 
 def test_canonical_unicode_vector_preserves_nested_pin() -> None:

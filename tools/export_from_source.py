@@ -316,7 +316,17 @@ def build(source: Path) -> dict[str, str]:
 
     for rel, value in values.items():
         files[rel] = dump_json(value)
+    leaked = leaked_terms(files, rules)
+    if leaked:
+        raise ExportError(f"internal product terms left in the projection: {leaked}")
     return files
+
+
+def leaked_terms(files: dict[str, str], rules: Rules) -> list[str]:
+    """S11 as a gate on the finished text: also catches terms in JSON keys, which transform leaves alone."""
+    if rules.terms is None:
+        return []
+    return sorted(rel for rel, text in files.items() if rules.terms.search(text))
 
 
 def main() -> int:
