@@ -129,8 +129,8 @@ def test_readme_parity_and_banners() -> None:
     assert "README.md" in text_de
 
     # Banner preservation
-    assert '<img src="assets/banner.png" width="100%" alt="bundles Banner">' in text_en
-    assert '<img src="assets/banner.png" width="100%" alt="bundles Banner">' in text_de
+    assert '<img src="assets/banner-201miles.png" width="100%" alt="201miles bundles banner: colour-grouped buoy sets led by an orange marker buoy">' in text_en
+    assert '<img src="assets/banner-201miles.png" width="100%" alt="201miles bundles banner: colour-grouped buoy sets led by an orange marker buoy">' in text_de
 
     # Shields.io badges present
     assert "shields.io" in text_en
