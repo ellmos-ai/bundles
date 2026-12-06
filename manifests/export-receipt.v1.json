@@ -2,9 +2,9 @@
   "schema": "ellmos.open-ocean-export-receipt.v1",
   "id": "open-ocean-export-receipt",
   "source_repository": "private composition repository",
-  "source_commit": "33579a2a0451c627e5f4837a276683d8d71486e9",
+  "source_commit": "f5bfb79847b52093cf1cf6124311e92c9908dc05",
   "export_contract": "contracts/github-export-projection.v1.json",
-  "export_contract_sha256": "a933dce2c34c0508ffd69d26684a5b964e2dce650240e66f61cde07de75eca25",
+  "export_contract_sha256": "1616fc98aab58d3b796427fbc203f4a7dc4fa1ed9086e31283ac7dc3f10be193",
   "rules_applied": [
     "S1",
     "S2",
@@ -15,7 +15,8 @@
     "S7",
     "S8",
     "S9",
-    "S10"
+    "S10",
+    "S11"
   ],
   "bundle_count": 14,
   "files": [
@@ -106,5 +107,5 @@
     }
   ],
   "reproducibility": "Deliberately free of timestamps: re-running the export against the same source commit must produce a byte-identical result, so drift is visible.",
-  "content_hash": "5bd7dc126fcf2e0e1d6bb2762b47c3b9356f323a2f62f87b273bd7a1fc2651c8"
+  "content_hash": "d7a4b1d2f33cd38d10db59627e44a364acd60ee466d98631378f174507362005"
 }

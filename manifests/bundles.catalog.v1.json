@@ -175,7 +175,7 @@
     "product_category_aliases": {
       "hosted-private": "proprietary"
     },
-    "product_membership_rule": "Functional is the resolver class set, not a product-membership set. FULL OCEAN resolves only ocean_eligible classes. The legacy hosted-private class maps to proprietary and is composed by independent SPEEDBOAT manifests only.",
+    "product_membership_rule": "Functional is the resolver class set, not a product-membership set. redacted-product resolves only ocean_eligible classes. The legacy hosted-private class maps to proprietary and is composed by independent redacted-product manifests only.",
     "selection_register": [
       "choice"
     ],
@@ -186,7 +186,7 @@
     ],
     "synthetic_meaning": "A bundle whose members are bundles. It is not a deployment unit of its own: deployment resolution expands it to its members and continues to count functional classes."
   },
-  "content_hash": "3e6b41afdef37ba52db58bdeb0261c748dc67a55a63a2fa81201516e4135309c",
+  "content_hash": "a727fffb2864bdb025593db7787ec05c9391efe76ee76d06e062e0c6d571d06e",
   "pillars": {
     "values": [
       "memory",
@@ -199,8 +199,8 @@
     "class_relation": "class says what kind of unit a bundle is (functional or selection register); pillar says which family it belongs to. Both are independent.",
     "omissions": {
       "hosted_and_cross_pillar": {
-        "ellmos-multitenancy-bundle": "legacy hosted-private class maps to proprietary, belongs to SPEEDBOAT, and is orthogonal to the four OCEAN pillars",
-        "ellmos-saas-operations-bundle": "legacy hosted-private class maps to proprietary, belongs to SPEEDBOAT, and is orthogonal to the four OCEAN pillars",
+        "ellmos-multitenancy-bundle": "legacy hosted-private class maps to proprietary, belongs to redacted-product, and is orthogonal to the four OCEAN pillars",
+        "ellmos-saas-operations-bundle": "legacy hosted-private class maps to proprietary, belongs to redacted-product, and is orthogonal to the four OCEAN pillars",
         "ellmos-knowledge-search-choice-bundle": "its role knowledge.search.default spans two pillars: GARDENER sits in memory, KnowledgeDigest in domain. A single pillar would misstate the reach."
       },
       "approval_pinned": {
