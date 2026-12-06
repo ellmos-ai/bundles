@@ -136,7 +136,7 @@ class Rules:
                 self.strip_keys.update(rule["fields"])
             elif action == "replace-terms":
                 if rule["terms"]:
-                    self.terms = re.compile("|".join(map(re.escape, rule["terms"])))
+                    self.terms = re.compile("|".join(map(re.escape, rule["terms"])), re.IGNORECASE)
                 self.terms_replacement = rule["replacement"]
             elif action == "rewrite-path":
                 match = rule["match"]
