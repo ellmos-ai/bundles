@@ -26,7 +26,7 @@
   "functional_contracts": [
     {
       "path": "contracts/choice-bundle-contract.v1.json",
-      "content_hash": "b386cb8c9118a7e7d531a67e46c82f41b6ff9784a89ca681aecd377f85ad45ea"
+      "content_hash": "0566fcfe3bedb31e05f7f96b8779489cb35ae2657f8806cadf000904381106d9"
     }
   ],
   "components": [
@@ -39,7 +39,9 @@
       "role": "selection-analysis",
       "requirement": "recommended",
       "provides": [
-        "candidate-comparison"
+        "candidate-comparison",
+        "decision-comparison",
+        "tenant-policy-decision"
       ],
       "consumes": [
         "choice-group-criteria"
@@ -54,7 +56,8 @@
       "role": "selection-briefing",
       "requirement": "optional",
       "provides": [
-        "decision-options"
+        "decision-options",
+        "decision-context-brief"
       ],
       "consumes": [
         "choice-group-criteria"
@@ -159,5 +162,5 @@
       }
     }
   },
-  "content_hash": "4323952a7c04b8e4f4a935bf5f36c4cfec9a5220be0708a4c1549698489a8ed4"
+  "content_hash": "3b0bf8e4e280f9074c8fbe574a643f8ddcb749f7aeed33689060939e069214f2"
 }

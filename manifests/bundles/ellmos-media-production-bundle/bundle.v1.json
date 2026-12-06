@@ -13,10 +13,12 @@
     "repository": "private composition repository"
   },
   "display_name": "Media Production Bundle",
+  "user_proposal_alias": "MEDIA HUB",
   "purpose": [
     "Media editing, compute, web retrieval, and reporting compositions."
   ],
   "visibility": "private",
+  "pillar": "domain",
   "assurance_contract": {
     "ref": "contract:mandatory-assurance-v1",
     "version": "1.0.0"
@@ -28,8 +30,27 @@
         "ref": "module:ai-media-editor",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "local-audio-video-cutter-and-motion-editor",
+      "function": {
+        "en": "Cuts audio and video from local word-level transcripts and renders motion graphics and synthesized music tracks.",
+        "de": "Schneidet Audio- und Videomaterial anhand lokaler wortgenauer Transkripte und erzeugt Grafikanimationen sowie synthetisierte Musikspuren."
+      },
       "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:clip-storyboard-director",
+        "version": "v4-shadow"
+      },
+      "role": "storyboard-continuity-and-video-pipeline-director",
+      "function": {
+        "en": "Directs multi-scene storyboards, scene continuity, browser-automated video generation, and multi-track audio assembly.",
+        "de": "Steuert mehrszenige Storyboards, Szenenkontinuität, browserautomatisierte Videogenerierung und die Mehrspur-Audio-Montage."
+      },
+      "requirement": "recommended",
       "provides": [],
       "consumes": []
     },
@@ -39,7 +60,11 @@
         "ref": "module:open-compute",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "media-ui-capture-and-desktop-automation",
+      "function": {
+        "en": "Drives desktop media applications and captures screen interactions through a model-agnostic computer-use loop.",
+        "de": "Bedient Desktop-Medienanwendungen und zeichnet Bildschirminteraktionen über eine modellunabhängige Wahrnehmungs- und Aktionsschleife auf."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -50,7 +75,11 @@
         "ref": "module:web-scraper",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "web-asset-and-screenshot-retriever",
+      "function": {
+        "en": "Retrieves web pages, extracts online media references, and captures browser screenshots as source assets for media production.",
+        "de": "Ruft Webseiten ab, extrahiert Online-Medienverweise und erstellt Browser-Bildschirmfotos als Rohmaterial für die Medienproduktion."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -61,7 +90,11 @@
         "ref": "module:report-forge",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "media-production-report-and-dossier-generator",
+      "function": {
+        "en": "Produces schema-bound production dossiers and summary reports from media pipeline outputs.",
+        "de": "Erstellt schemagebundene Produktionsdossiers und Zusammenfassungen aus den Ausgaben der Medienverarbeitungskette."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -76,6 +109,22 @@
       "requirement": "optional",
       "provides": [],
       "consumes": []
+    },
+    {
+      "type": "skill",
+      "ref": {
+        "ref": "skill:clip-storyboard-director",
+        "version": "registry-current"
+      },
+      "role": "ai-video-preproduction",
+      "requirement": "recommended",
+      "provides": [
+        "ai-video-storyboard",
+        "ai-video-master"
+      ],
+      "consumes": [
+        "approved-story-concept"
+      ]
     },
     {
       "type": "skill",
@@ -120,5 +169,14 @@
       "overrides": {}
     }
   },
-  "content_hash": "c9800be34d713f4b24e53ce392599d714f2e651972f9fcacefd66d01677d6dd8"
+  "composition_notes": {
+    "pillar_assignment": {
+      "decision": "Owner decision Option A (2026-11-21)",
+      "pillar": "domain",
+      "user_proposal_alias": "MEDIA HUB",
+      "status": "intended-target-assignment",
+      "statement": "Declared target assignment (Soll-Zuordnung) written after confirming ellmos-media-production-bundle is no longer hash-pinned in manifests/module-readme-discovery.approvals.redacted-host.v1.json; this is not a measured live host state."
+    }
+  },
+  "content_hash": "2902b668f61f9cde0451096641fda3fefd6d2bd1190688d90ab5ed86063f078a"
 }

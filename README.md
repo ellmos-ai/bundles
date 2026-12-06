@@ -11,7 +11,7 @@ knowledge.
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Tests: pytest](https://img.shields.io/badge/tests-pytest-blue.svg)](tests)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Bundles: 13](https://img.shields.io/badge/bundles-13%20manifests-informational.svg)](manifests/bundles.catalog.v1.json)
+[![Bundles: 14](https://img.shields.io/badge/bundles-14%20manifests-informational.svg)](manifests/bundles.catalog.v1.json)
 [![Schema: v1](https://img.shields.io/badge/schema-ellmos.bundle.v1-blueviolet.svg)](contracts/bundle-family-contract.v1.json)
 [![Status: Public Release](https://img.shields.io/badge/status-public%20release-success.svg)](README.md#read-this-first-what-a-bundle-is-and-what-it-is-not)
 [![llms.txt](https://img.shields.io/badge/llms.txt-ready-blue.svg)](llms.txt)
@@ -56,7 +56,7 @@ afterthought.
 
 ## What is in here today
 
-13 bundles, in two rings. Every component of every one of them is publicly available today,
+14 bundles: two rings and one host. Every component of every one of them is publicly available today,
 optional components included — that is the admission criterion.
 
 **Ring 1 — the functional core.** The smallest set that adds up to a working system: memory both
@@ -75,15 +75,22 @@ short and long, access to an agent, selection knowledge, and a way to acquire kn
 | Bundle | Class | Pillar | Components |
 |---|---|---|---|
 | `ellmos-doc-handler-bundle` | domain | domain | 11 |
-| `ellmos-media-production-bundle` | domain | — | 7 |
+| `ellmos-media-production-bundle` | domain | — | 9 |
 | `ellmos-daily-life-bundle` | domain | uas | 6 |
 | `ellmos-voice-media-assist-bundle` | domain | uas | 3 |
 | `ellmos-health-assist-bundle` | domain | uas | 2 |
 | `ellmos-briefing-bundle` | domain | uas | 1 |
-| `ellmos-finance-assist-bundle` | domain | uas | 1 |
+| `ellmos-finance-assist-bundle` | domain | uas | 3 |
 | `ellmos-knowledge-search-choice-bundle` | choice | — | 1 |
 
-60 component slots in total. `manifests/bundles.catalog.v1.json` is the index.
+**Host — where the rings run.** The local host of an OCEAN system in its BACH edition. A composition
+combines its capability bundles with exactly one host.
+
+| Bundle | Class | Pillar | Components | What it carries |
+|---|---|---|---|---|
+| `ocean-local-bach-host` | platform | control | 3 | the BACH runtime and the shared operator GUI it serves |
+
+67 component slots in total. `manifests/bundles.catalog.v1.json` is the index.
 
 **What is deliberately absent:** bundles whose components are not all public yet. A recipe with
 its alternatives trimmed away to make it publishable loses the very seed that made it worth
@@ -140,7 +147,7 @@ and checked.
 
 | | |
 |---|---|
-| Bundles green-capable | **13** |
+| Bundles green-capable | **14** |
 | Blocked by components that are not public | 17 further bundles |
 | Largest single lever | largely resolved on 2026-08-08 — three of the four repositories are public; `ellmos-core` alone still blocks three bundles |
 
@@ -208,15 +215,15 @@ source is needed:
 python -I -S tools/validate_projection.py
 ```
 
-This read-only gate parses all 18 public JSON documents and verifies the 17 declared
+This read-only gate parses all 19 public JSON documents and verifies the 18 declared
 canonical SHA-256 hashes: UTF-8 JSON, sorted keys, compact separators, and only the
 document's own `content_hash` removed. Nested hashes remain reference pins. It checks
-the 13 catalog entries against manifest paths, IDs and hashes, public contract and
-choice-bundle pins, and the receipt's 16 unique public targets. Target paths must stay
+the 14 catalog entries against manifest paths, IDs and hashes, public contract and
+choice-bundle pins, and the receipt's 17 unique public targets. Target paths must stay
 inside the checkout, including resolved symbolic links.
 
-It also checks all 13 SVG banners and embedded previews against the frozen renderer,
-with the three catalog-backed pillar/chip exceptions described in
+It also checks all 14 SVG banners and embedded previews against the frozen renderer,
+with the two catalog-backed pillar/chip exceptions described in
 [`assets/design/README.md`](assets/design/README.md). Missing pillar evidence fails;
 the gate never assigns a new pillar or changes an asset. Errors name the relative
 file and violated invariant and exit nonzero. The unchanged released projection exits
@@ -227,12 +234,12 @@ The receipt's `source_sha256` fields hash private original bytes, not exported b
 The gate checks their format and the public targets, without resolving `source_path`
 or the private export contract. It proves public internal consistency and banner
 reproducibility; source authenticity, redaction completeness and private composition
-semantics remain with the source checks. The fixed 18/13/16 inventory covers this
+semantics remain with the source checks. The fixed 19/14/17 inventory covers this
 released projection and grants no authority to publish further recipes.
 
 ## Banners and pages
 
-**Status: the series is complete.** All 13 bundles have a banner, a page in German and a
+**Status: the series is complete.** All 14 bundles have a banner, a page in German and a
 self-contained local preview. The design was ratified on the pilot
 (`ellmos-daily-life-bundle`) and is frozen since: palettes, template and generator do not move
 any more, the series only adds scenes and polishes over the catalogue.
@@ -254,6 +261,7 @@ every banner in it.
 <p>
   <a href="docs/bundles/ellmos-agents-bundle.md"><img src="assets/banners/ellmos-agents-bundle.svg" width="404" alt="Agents Bundle — clear water"></a>
   <a href="docs/bundles/ellmos-coordination-choice-bundle.md"><img src="assets/banners/ellmos-coordination-choice-bundle.svg" width="404" alt="Coordination Choice Bundle — clear water"></a>
+  <a href="docs/bundles/ocean-local-bach-host.md"><img src="assets/banners/ocean-local-bach-host.svg" width="404" alt="OCEAN Local BACH Host — clear water"></a>
 </p>
 
 **The harbour — `uas`**

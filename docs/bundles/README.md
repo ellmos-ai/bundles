@@ -1,6 +1,6 @@
 # Die Bundles im Überblick
 
-Alle **13** Bundles dieser Projektion, jedes mit Banner und eigener Seite. Gruppiert nach
+Alle **14** Bundles dieser Projektion, jedes mit Banner und eigener Seite. Gruppiert nach
 **Säule** — der Familie, zu der ein Bundle gehört: `memory` hält und findet Zustand, `control`
 steuert, `uas` bedient die Person direkt, `domain` trägt Fachgut.
 
@@ -8,7 +8,7 @@ Die Säule ist keine zweite Klasse und hat an der Deployment-Auflösung keinen A
 will, was ein Bundle im Betrieb *ist*, liest die Spalte **Klasse**: `platform` und `domain` sind
 funktional und zählen, `choice` ist ein Auswahlregister und zählt nicht.
 
-Zusammen 60 Komponenten-Plätze. Der maschinenlesbare Index ist
+Zusammen 67 Komponenten-Plätze. Der maschinenlesbare Index ist
 [`manifests/bundles.catalog.v1.json`](../../manifests/bundles.catalog.v1.json); diese Seite ist
 die lesbare Fassung davon.
 
@@ -31,6 +31,7 @@ die lesbare Fassung davon.
 |---|---|---|---|---|
 | [<img src="../../assets/banners/ellmos-agents-bundle.svg" width="330" alt="Agents Bundle — Klarwasser">](ellmos-agents-bundle.md) | **[Agents Bundle](ellmos-agents-bundle.md)**<br>`ellmos-agents-bundle`<br>Zugang zur Laufzeit, die es noch nicht gibt | `platform` | 7 | 1 |
 | [<img src="../../assets/banners/ellmos-coordination-choice-bundle.svg" width="330" alt="Coordination Choice Bundle — Klarwasser">](ellmos-coordination-choice-bundle.md) | **[Coordination Choice Bundle](ellmos-coordination-choice-bundle.md)**<br>`ellmos-coordination-choice-bundle`<br>Auswahlregister: Sperren und Koordination | `choice` | 2 | 1 |
+| [<img src="../../assets/banners/ocean-local-bach-host.svg" width="330" alt="OCEAN Local BACH Host — Klarwasser">](ocean-local-bach-host.md) | **[OCEAN Local BACH Host](ocean-local-bach-host.md)**<br>`ocean-local-bach-host`<br>Der lokale Host der BACH-Ausgabe | `platform` | 3 | Host |
 
 ## Hafen — `uas`
 
@@ -43,7 +44,7 @@ die lesbare Fassung davon.
 | [<img src="../../assets/banners/ellmos-voice-media-assist-bundle.svg" width="330" alt="Voice and Media Assist Bundle — Hafen">](ellmos-voice-media-assist-bundle.md) | **[Voice and Media Assist Bundle](ellmos-voice-media-assist-bundle.md)**<br>`ellmos-voice-media-assist-bundle`<br>Sprechen und Hören statt Tippen | `domain` | 3 | 2 |
 | [<img src="../../assets/banners/ellmos-health-assist-bundle.svg" width="330" alt="Health Assist Bundle — Hafen">](ellmos-health-assist-bundle.md) | **[Health Assist Bundle](ellmos-health-assist-bundle.md)**<br>`ellmos-health-assist-bundle`<br>Gesundheitliches organisieren — nur das | `domain` | 2 | 2 |
 | [<img src="../../assets/banners/ellmos-briefing-bundle.svg" width="330" alt="Briefing Bundle — Hafen">](ellmos-briefing-bundle.md) | **[Briefing Bundle](ellmos-briefing-bundle.md)**<br>`ellmos-briefing-bundle`<br>Jemanden auf etwas vorbereiten | `domain` | 1 | 2 |
-| [<img src="../../assets/banners/ellmos-finance-assist-bundle.svg" width="330" alt="Finance Assist Bundle — Hafen">](ellmos-finance-assist-bundle.md) | **[Finance Assist Bundle](ellmos-finance-assist-bundle.md)**<br>`ellmos-finance-assist-bundle`<br>Überblick über Geld und Versicherungen | `domain` | 1 | 2 |
+| [<img src="../../assets/banners/ellmos-finance-assist-bundle.svg" width="330" alt="Finance Assist Bundle — Hafen">](ellmos-finance-assist-bundle.md) | **[Finance Assist Bundle](ellmos-finance-assist-bundle.md)**<br>`ellmos-finance-assist-bundle`<br>Überblick über Geld und Versicherungen | `domain` | 3 | 2 |
 
 ## Frachtwasser — `domain`
 
@@ -53,7 +54,7 @@ die lesbare Fassung davon.
 |---|---|---|---|---|
 | [<img src="../../assets/banners/ellmos-doc-handler-bundle.svg" width="330" alt="Document Handler Bundle — Frachtwasser">](ellmos-doc-handler-bundle.md) | **[Document Handler Bundle](ellmos-doc-handler-bundle.md)**<br>`ellmos-doc-handler-bundle`<br>Dokumentarbeit als Handwerk | `domain` | 11 | 2 |
 | [<img src="../../assets/banners/ellmos-knowledge-bundle.svg" width="330" alt="Knowledge Bundle — Frachtwasser, Säule abgeleitet">](ellmos-knowledge-bundle.md) | **[Knowledge Bundle](ellmos-knowledge-bundle.md)**<br>`ellmos-knowledge-bundle`<br>Wissen aufnehmen und wiederfinden<br>Säule **abgeleitet** ¹ | `platform` | 8 | 1 |
-| [<img src="../../assets/banners/ellmos-media-production-bundle.svg" width="330" alt="Media Production Bundle — Frachtwasser, Säule abgeleitet">](ellmos-media-production-bundle.md) | **[Media Production Bundle](ellmos-media-production-bundle.md)**<br>`ellmos-media-production-bundle`<br>Medien herstellen statt konsumieren<br>Säule **abgeleitet** ¹ | `domain` | 7 | 2 |
+| [<img src="../../assets/banners/ellmos-media-production-bundle.svg" width="330" alt="Media Production Bundle — Frachtwasser">](ellmos-media-production-bundle.md) | **[Media Production Bundle](ellmos-media-production-bundle.md)**<br>`ellmos-media-production-bundle`<br>Medien herstellen statt konsumieren | `domain` | 9 | 2 |
 
 ¹ Die Säule steht nicht im Manifest, sondern im Katalog: `pillars.omissions.approval_pinned` nennt
 sie und den Grund — der Manifest-Hash ist durch eine lebende Freigabe festgenagelt, ein zusätzliches
@@ -86,12 +87,11 @@ python tools/generate_banner.py <bundle-id>          # zeichnen
 python tools/generate_banner.py <bundle-id> --check  # Abweichung melden statt schreiben
 ```
 
-Die drei Bundles ohne `pillar` im Manifest brauchen die belegte Säule als Argument — sonst bricht
+Die zwei Bundles ohne `pillar` im Manifest brauchen die belegte Säule als Argument — sonst bricht
 der Generator ab, statt sich eine auszudenken:
 
 ```bash
 python tools/generate_banner.py ellmos-knowledge-bundle --pillar domain
-python tools/generate_banner.py ellmos-media-production-bundle --pillar domain
 python tools/generate_banner.py ellmos-knowledge-search-choice-bundle --pillar domain
 ```
 

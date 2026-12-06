@@ -28,7 +28,7 @@
   "functional_contracts": [
     {
       "path": "contracts/bundle-family-contract.v1.json",
-      "content_hash": "2b225912b21e42afda11a086355dbf50ba63ad2876021c7a84008b5f3734d948"
+      "content_hash": "1743b69052496838b26d378e8e3fe486e9ceb7cb8898ad935200b1682a32528a"
     }
   ],
   "components": [
@@ -38,9 +38,15 @@
         "ref": "module:memory-hooker",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "session-working-memory-injection-hook",
+      "function": {
+        "en": "Injects reminders, clues, and selected hits from local memory backends into the active agent session via lifecycle hooks.",
+        "de": "Speist über Lebenszyklus-Einhängepunkte Erinnerungen, Hinweise und ausgewählte Treffer aus lokalen Gedächtnisquellen in die aktive Agentensitzung ein."
+      },
       "requirement": "required",
-      "provides": [],
+      "provides": [
+        "provider-memory-context-binding"
+      ],
       "consumes": []
     },
     {
@@ -49,9 +55,16 @@
         "ref": "module:WORKFLOWHOOKER",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "session-workflow-and-completion-gate-hook",
+      "function": {
+        "en": "Steers the active agent session's workflow and enforces completion checks at lifecycle hook points.",
+        "de": "Steuert den Arbeitsablauf der aktiven Agentensitzung und setzt Abschlussprüfungen an Lebenszyklus-Einhängepunkten durch."
+      },
       "requirement": "required",
-      "provides": [],
+      "provides": [
+        "workflow-context-resolution",
+        "workflow-and-completion-gates"
+      ],
       "consumes": []
     },
     {
@@ -60,7 +73,11 @@
         "ref": "module:task-master",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "session-open-task-state-carrier",
+      "function": {
+        "en": "Carries the lasting open tasks that remain to be completed across the working state of an agent session.",
+        "de": "Trägt die dauerhaften offenen Aufgaben, die im Arbeitszustand einer Agentensitzung noch zu erledigen sind."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -71,7 +88,11 @@
         "ref": "module:ticket-master",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "live-session-input-and-ticket-capture",
+      "function": {
+        "en": "Captures live incoming issues and open questions at the moment they appear during an agent session for subsequent triage.",
+        "de": "Erfasst spontan auftretende Eingaben, Vorfälle und offene Fragen unmittelbar während einer Agentensitzung zur anschließenden Sichtung."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -120,5 +141,5 @@
       "overrides": {}
     }
   },
-  "content_hash": "7c6ffa90eb20dad72bf72ad254102b6fa9206751962cc0b0d8774af8cb1fc7e2"
+  "content_hash": "3a40edd1d937a0a595ccd49d5ccd62088ac8cf6fe0d72762157005692084d4cb"
 }

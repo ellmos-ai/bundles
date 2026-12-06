@@ -26,14 +26,14 @@ def test_declarative_contracts_validity() -> None:
 
 
 def test_bundles_catalog_integrity() -> None:
-    """Verify manifests/bundles.catalog.v1.json covers exactly 13 bundles."""
+    """Verify manifests/bundles.catalog.v1.json covers exactly 14 bundles."""
     catalog_path = MANIFESTS_DIR / "bundles.catalog.v1.json"
     assert catalog_path.is_file(), "bundles.catalog.v1.json must exist"
 
     catalog = read_json(catalog_path)
     assert catalog.get("schema") == "ellmos.bundles.catalog.v1"
     bundles = catalog.get("bundles", [])
-    assert len(bundles) == 13, f"Expected 13 bundles, got {len(bundles)}"
+    assert len(bundles) == 14, f"Expected 14 bundles, got {len(bundles)}"
 
     for bundle_info in bundles:
         bundle_id = bundle_info.get("id")
@@ -48,7 +48,7 @@ def test_all_bundle_manifests_schema_and_components() -> None:
     """Validate all 13 bundle manifests against schema and contract rules."""
     allowed_pillars = {"memory", "control", "uas", "domain"}
     manifest_files = list((MANIFESTS_DIR / "bundles").rglob("bundle.v1.json"))
-    assert len(manifest_files) == 13, f"Expected 13 manifests, found {len(manifest_files)}"
+    assert len(manifest_files) == 14, f"Expected 14 manifests, found {len(manifest_files)}"
 
     for manifest_path in manifest_files:
         manifest = read_json(manifest_path)
@@ -70,13 +70,13 @@ def test_all_bundle_manifests_schema_and_components() -> None:
 
 
 def test_export_receipt_files_exist() -> None:
-    """Verify export-receipt.v1.json lists all 13 bundles and exported files exist."""
+    """Verify export-receipt.v1.json lists all 14 bundles and exported files exist."""
     receipt_path = MANIFESTS_DIR / "export-receipt.v1.json"
     assert receipt_path.is_file(), "export-receipt.v1.json must exist"
 
     receipt = read_json(receipt_path)
     assert receipt.get("schema") == "ellmos.open-ocean-export-receipt.v1"
-    assert receipt.get("bundle_count") == 13
+    assert receipt.get("bundle_count") == 14
 
     files = receipt.get("files", [])
     assert len(files) >= 16, f"Expected at least 16 exported files, got {len(files)}"
@@ -88,7 +88,7 @@ def test_export_receipt_files_exist() -> None:
 
 
 def test_all_json_canonical_content_hashes() -> None:
-    """Verify bit-level canonical content_hash on all 17 declared JSON artifacts."""
+    """Verify bit-level canonical content_hash on all 18 declared JSON artifacts."""
     checked = 0
     all_json = list(MANIFESTS_DIR.rglob("*.json")) + list(CONTRACTS_DIR.rglob("*.json"))
 
@@ -103,7 +103,7 @@ def test_all_json_canonical_content_hashes() -> None:
             )
             checked += 1
 
-    assert checked == 17, f"Expected 17 JSON artifacts with content_hash, validated {checked}"
+    assert checked == 18, f"Expected 18 JSON artifacts with content_hash, validated {checked}"
 
 
 def test_design_tokens_validity() -> None:

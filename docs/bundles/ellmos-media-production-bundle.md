@@ -21,11 +21,11 @@ Die **produzierende** Seite der Medienarbeit: schneiden, rechnen, abrufen, darau
 
 Die Abgrenzung kommt vom Gegenstück her: Das [Voice-and-Media-Assist-Bundle](ellmos-voice-media-assist-bundle.md) sagt von sich selbst *„Assistance, not production“* und verweist auf dieses Bundle als die produzierende Seite. Wer diktiert und hört, ist dort; wer herstellt, ist hier.
 
-Der Katalog vermerkt außerdem einen Namen, der es nicht ins Manifest geschafft hat: Der Nutzervorschlag hieß **MEDIA HUB**. Er steht im Katalog statt im Manifest, weil dessen Hash durch eine lebende Freigabe festgenagelt ist.
+Das Manifest vermerkt außerdem den Namen aus dem Nutzervorschlag: **MEDIA HUB** (`user_proposal_alias`). Früher stand er nur im Katalog, weil eine lebende Freigabe den Manifest-Hash festnagelte.
 
 ## Säule: woher sie kommt
 
-Diese Säule steht **nicht** im Manifest, sondern im Katalog. `manifests/bundles.catalog.v1.json` führt unter `pillars.omissions.approval_pinned` wörtlich *„intended pillar domain, not written“* — und den Grund: Der Manifest-Hash ist durch eine lebende Freigabe (`manifests/module-readme-discovery.approvals.v1.json`, `default_action: deny`) festgenagelt. Ein zusätzliches Feld würde eine erteilte Freigabe stillschweigend entwerten. Der Banner nimmt die Säule also aus dem Katalog, wo sie belegt ist, statt sie zu raten — und diese Seite sagt es, statt es zu verschweigen.
+Die Säule steht im Manifest: `pillar: domain`. Früher stand sie nur im Katalog unter `pillars.omissions.approval_pinned`, weil eine lebende Freigabe den Manifest-Hash festnagelte und ein zusätzliches Feld sie stillschweigend entwertet hätte. Seit keine Freigabe den Hash mehr pinnt, schreibt die Quelle das Feld selbst. Der Banner ist dabei bitgleich geblieben.
 
 ## Das Bild: Frachtwasser
 
@@ -65,12 +65,12 @@ Grün-fähig heißt nicht veröffentlicht. Die Freigabe einer Welle ist eine aus
 | Katalog-Eintrag | [`manifests/bundles.catalog.v1.json`](../../manifests/bundles.catalog.v1.json) |
 | Funktionsvertrag | keiner — dieses Manifest führt kein `functional_contracts` |
 | Zusicherungsvertrag | `contract:mandatory-assurance-v1` (1.0.0) |
-| `content_hash` | `c9800be34d713f4b24e53ce392599d714f2e651972f9fcacefd66d01677d6dd8` |
+| `content_hash` | `2902b668f61f9cde0451096641fda3fefd6d2bd1190688d90ab5ed86063f078a` |
 
 Der `content_hash` läuft über das Manifest ohne das Hash-Feld selbst — er ist an Ort und Stelle nachrechenbar, ohne Zusatzdatei.
 
-Das Manifest wird **nicht hier gepflegt**, sondern aus der privaten Kompositionsquelle projiziert (`tools/export_from_source.py`). Der Banner dagegen entsteht in diesem Repo, aus `assets/design/` heraus: `python tools/generate_banner.py ellmos-media-production-bundle --pillar domain`. `--check` statt Schreiben meldet Abweichung.
+Das Manifest wird **nicht hier gepflegt**, sondern aus der privaten Kompositionsquelle projiziert (`tools/export_from_source.py`). Der Banner dagegen entsteht in diesem Repo, aus `assets/design/` heraus: `python tools/generate_banner.py ellmos-media-production-bundle`. `--check` statt Schreiben meldet Abweichung.
 
 ---
 
-*Teil der Banner- und Seitenserie über alle 13 Bundles — [Übersicht](README.md). Bildsprache und Regeln der Serie: [`assets/design/README.md`](../../assets/design/README.md).*
+*Teil der Banner- und Seitenserie über alle 14 Bundles — [Übersicht](README.md). Bildsprache und Regeln der Serie: [`assets/design/README.md`](../../assets/design/README.md).*

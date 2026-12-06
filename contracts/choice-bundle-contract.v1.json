@@ -7,7 +7,7 @@
     "kind": "declarative-contract",
     "runtime_authority": false
   },
-  "purpose": "Give mutually exclusive alternatives for one composition role a named, discoverable home with recorded selection knowledge, without creating a second cardinality authority beside composition.rules.json.",
+  "purpose": "Give the candidate providers of one composition role a named, discoverable selection register with recorded selection knowledge, within the role's cardinality bounds (a choice group may narrow within the role but never widen beyond it), without creating a second cardinality authority beside composition.rules.json.",
   "distinction": {
     "functional_bundle": "Components that join into one capability unit; all declared members are meant to coexist.",
     "choice_bundle": "A register of alternatives for one role; a bounded number of candidates is meant to be selected, usually exactly one or at most one.",
@@ -102,6 +102,28 @@
     "no_invention": "Criteria must be traceable to module manifests, READMEs, catalogs or architecture documents. Where a difference is not documented, selection_notes records an explicit TODO instead of a plausible-sounding claim.",
     "contradictions_are_recorded_not_resolved": true
   },
+  "external_prerequisites": {
+    "purpose": "This contract references two artefacts that live outside the repository. Both were declared before they existed; this block records when they became real, so a reader can tell a requirement from a wish.",
+    "verified_on": "2026-08-08",
+    "items": [
+      {
+        "artefact": "composition.rules.json",
+        "requirement": "role coordination.locking with providers lock-master and roshambo, minimum 0, maximum 1",
+        "state": "present",
+        "note": "Added on 2026-08-08. Until then every choice_groups entry of ellmos-coordination-choice-bundle pointed at a role that did not exist, and tests/test_choice_bundles.py::test_coordination_locking_role_exists_with_both_candidates failed against the canonical file. roshambo is a stack, not a catalog module, and is carried as identity 'stack:roshambo-stack'."
+      },
+      {
+        "artefact": "_scripts/validate_composition.py",
+        "requirement": "--choice-manifest mode implementing the checks listed under acceptance.checks",
+        "state": "present",
+        "note": "Added on 2026-08-08. Stack validation is unchanged; all 7 registered stacks stay green. The reference root is searched rather than assumed, so the mode also works against the OneDrive projection, whose directory depth differs."
+      }
+    ],
+    "still_open": [
+      "Component type 'bundle' remains blocked: COMPONENT_TYPES in system-explorer@b3e1986b is a closed enum without it (re-checked 2026-08-08, still HEAD). choice_bundle_refs stays the nesting carrier.",
+      "The OneDrive projection .BUNDLES still mirrors main (16 bundles, no bundle_classes). It is deliberately NOT advanced to this branch: the projection records a mirrored source commit, and pointing it at unmerged work would claim a main state that does not exist. Refreshing it belongs to the merge."
+    ]
+  },
   "acceptance": {
     "existing_manifests_unchanged_semantically": true,
     "runtime_authority": false,
@@ -117,5 +139,5 @@
       "choice_bundle_refs resolve to an existing manifest of catalog class choice"
     ]
   },
-  "content_hash": "b386cb8c9118a7e7d531a67e46c82f41b6ff9784a89ca681aecd377f85ad45ea"
+  "content_hash": "0566fcfe3bedb31e05f7f96b8779489cb35ae2657f8806cadf000904381106d9"
 }

@@ -102,11 +102,17 @@ class Rules:
         # Left empty on purpose: the host name to redact is instance data and
         # comes from the contract, not from this file.
         self.host_match: str | None = None
+        # Optional shape of a host name, also from the contract: catches hosts that reach
+        # the export through names of host-scoped records, without listing each host.
+        self.host_pattern: re.Pattern[str] | None = None
         self.host_replacement = "redacted-host"
         self.path_prefixes = re.compile(r"(?!)")
         self.repository_replacement = "private composition repository"
         self.repository_fields: set[str] = {"repository"}
         self.strip_keys: set[str] = set()
+        # Internal product names, also listed in the contract only.
+        self.terms: re.Pattern[str] | None = None
+        self.terms_replacement = "redacted-product"
 
         for rule in contract["strip_rules"]:
             action = rule["action"]
@@ -114,6 +120,8 @@ class Rules:
                 self.excluded_files.update(rule.get("targets", []))
             elif action == "replace-value":
                 self.host_match = rule["match"]
+                if rule.get("match_pattern"):
+                    self.host_pattern = re.compile(rule["match_pattern"])
                 self.host_replacement = rule["replacement"]
             elif action == "replace-field":
                 self.repository_replacement = rule["fields"]["provenance.repository"]
@@ -126,6 +134,10 @@ class Rules:
                 }
             elif action == "strip-field":
                 self.strip_keys.update(rule["fields"])
+            elif action == "replace-terms":
+                if rule["terms"]:
+                    self.terms = re.compile("|".join(map(re.escape, rule["terms"])))
+                self.terms_replacement = rule["replacement"]
             elif action == "rewrite-path":
                 match = rule["match"]
                 prefixes = [match] if isinstance(match, str) else list(match)
@@ -137,6 +149,10 @@ class Rules:
         text = self.path_prefixes.sub("", text)                  # S7
         if self.host_match:                                      # S5
             text = text.replace(self.host_match, self.host_replacement)
+        if self.host_pattern is not None:                        # S5, by shape
+            text = self.host_pattern.sub(self.host_replacement, text)
+        if self.terms is not None:                               # S11
+            text = self.terms.sub(self.terms_replacement, text)
         return text
 
 
@@ -300,7 +316,17 @@ def build(source: Path) -> dict[str, str]:
 
     for rel, value in values.items():
         files[rel] = dump_json(value)
+    leaked = leaked_terms(files, rules)
+    if leaked:
+        raise ExportError(f"internal product terms left in the projection: {leaked}")
     return files
+
+
+def leaked_terms(files: dict[str, str], rules: Rules) -> list[str]:
+    """S11 as a gate on the finished text: also catches terms in JSON keys, which transform leaves alone."""
+    if rules.terms is None:
+        return []
+    return sorted(rel for rel, text in files.items() if rules.terms.search(text))
 
 
 def main() -> int:

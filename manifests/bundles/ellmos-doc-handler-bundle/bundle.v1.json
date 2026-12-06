@@ -28,7 +28,7 @@
   "functional_contracts": [
     {
       "path": "contracts/bundle-family-contract.v1.json",
-      "content_hash": "2b225912b21e42afda11a086355dbf50ba63ad2876021c7a84008b5f3734d948"
+      "content_hash": "1743b69052496838b26d378e8e3fe486e9ceb7cb8898ad935200b1682a32528a"
     }
   ],
   "components": [
@@ -38,7 +38,11 @@
         "ref": "module:report-forge",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "schema-bound-document-report-producer",
+      "function": {
+        "en": "Extracts source files and compiles schema-validated, optionally anonymized Word reports in a three-stage document production pipeline.",
+        "de": "Extrahiert Quelldateien und erstellt schemagebundene, optional anonymisierte Word-Berichte in einer dreistufigen Dokumentproduktionsstrecke."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -49,7 +53,11 @@
         "ref": "module:worksheet-generator",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "structured-worksheet-document-generator",
+      "function": {
+        "en": "Produces structured educational and therapeutic worksheet documents driven by local LLM agents as part of document craftsmanship.",
+        "de": "Erstellt strukturierte pädagogische und therapeutische Arbeitsblätter mithilfe lokaler LLM-Agenten im Rahmen der Dokumentbearbeitung."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -60,7 +68,11 @@
         "ref": "module:anonymizer",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "local-document-pseudonymization-cleaner",
+      "function": {
+        "en": "Cleans and pseudonymizes sensitive personal data in local documents fail-closed before external LLM processing or filing.",
+        "de": "Bereinigt und pseudonymisiert sensible personenbezogene Daten in lokalen Dokumenten ausfallsicher vor einer externen LLM-Verarbeitung oder Ablage."
+      },
       "requirement": "recommended",
       "provides": [],
       "consumes": []
@@ -71,7 +83,11 @@
         "ref": "module:KnowledgeDigest",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "document-chunking-and-filing-indexer",
+      "function": {
+        "en": "Ingests, chunks, and files processed documents into a portable local SQLite FTS5 archive with optional summarization.",
+        "de": "Nimmt bearbeitete Dokumente auf, zerlegt sie in Textabschnitte und legt sie mit optionaler Zusammenfassung in einem portablen SQLite-FTS5-Archiv ab."
+      },
       "requirement": "optional",
       "provides": [],
       "consumes": []
@@ -82,7 +98,11 @@
         "ref": "module:llm-note",
         "version": "v4-shadow"
       },
-      "role": "declared-component",
+      "role": "local-note-and-notebook-filing-store",
+      "function": {
+        "en": "Captures, organizes, and files user notes and notebooks locally in SQLite and plain-text files.",
+        "de": "Erfasst, ordnet und speichert Notizen sowie Notizbücher lokal in SQLite- und Klartextdateien."
+      },
       "requirement": "optional",
       "provides": [],
       "consumes": []
@@ -194,5 +214,5 @@
       "overrides": {}
     }
   },
-  "content_hash": "e277ed61862c627687a275150ff23393e95b08cf1d14c949dea79773081f4005"
+  "content_hash": "cfbc5da43ab98dee37b3b7eb6bf22dd2e2f97e127359396aea06bab765ac24d3"
 }
