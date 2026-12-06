@@ -1,4 +1,4 @@
-<img src="assets/banner.png" width="100%" alt="bundles Banner">
+<img src="assets/banner-201miles.png" width="100%" alt="201miles bundles banner: colour-grouped buoy sets led by an orange marker buoy">
 <!-- alternate banners: assets/banner-b.png, assets/banner-c.png (swap on occasion) -->
 
 # bundles
