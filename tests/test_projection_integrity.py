@@ -69,9 +69,18 @@ def test_replace_terms_rule_redacts_the_listed_names_only() -> None:
     rule = {"id": "T", "action": "replace-terms", "terms": ["NAME-A", "name-b"], "replacement": "redacted-product"}
     rules = Rules({"export_scope": {"bundles": []}, "strip_rules": [rule]})
     text = rules.rewrite_text("NAME-A uses name-b, not NAME-B")
-    assert text == "redacted-product uses redacted-product, not NAME-B"
+    assert text == "redacted-product uses redacted-product, not redacted-product"
     # The gate on the finished text sees what transform skips, such as a term used as a JSON key.
     assert leaked_terms({"a.json": '{"NAME-A": 1}', "b.json": "{}"}, rules) == ["a.json"]
+
+
+def test_replace_terms_ignores_case_in_replacement_and_gate() -> None:
+    rule = {"id": "T", "action": "replace-terms", "terms": ["ALPHA BETA"], "replacement": "redacted-product"}
+    rules = Rules({"export_scope": {"bundles": []}, "strip_rules": [rule]})
+    for text in ("Alpha Beta", "alpha beta", "ALPHA BETA"):
+        assert rules.rewrite_text(text) == "redacted-product"
+    assert rules.rewrite_text("unrelated text") == "unrelated text"
+    assert leaked_terms({"a.json": '{"Alpha beta": 1}', "b.json": "{}"}, rules) == ["a.json"]
 
 
 def test_projection_carries_no_internal_product_terms() -> None:
