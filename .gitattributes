@@ -1,0 +1,4 @@
+# No line-ending conversion anywhere. The recipes pin text files by SHA-256 of their
+# exact bytes (marker/, manifests/); a checkout with core.autocrlf=true would otherwise
+# turn them into CRLF files and every pin would stop matching.
+* -text

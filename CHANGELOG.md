@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Composition bundle `marker` (platform, pillar control, draft): the `mile201` runtime host, the shared operator GUI and the Ring-1 core modules, bound to exact public source commits in `marker/` (module catalog, component bindings, source provenance). Its provenance status is `public-source-pins-native-run-pending`: the sources are public and pinned, a native run with exactly these pins has not been done yet.
+- `.gitattributes` (`* -text`): no line-ending conversion, so byte-exact pins on text files (for example `marker/skills-crosswalk.json`) also match in a Windows checkout with `core.autocrlf=true`.
 - `tools/bind_marker.py` with the pin file `marker/provider-pins.v1.json`: the marker overlay is generated from one versioned input (`--check` compares offline, `--fetch` refreshes manifests and hashes from GitHub). Standard library only.
 - Host bundle `ocean-local-bach-host` (platform, pillar control): the BACH runtime plus the shared operator GUI. It is the local host of an OCEAN system in its BACH edition and is generic, with no machine, path or account. The bundle comes with a banner, a German page and a preview. The fixed inventory moves to 19 JSON documents, 18 hashes, 14 catalog entries and 17 receipt targets.
 - Offline standard-library public projection gate for JSON, canonical hashes, catalog and contract pins, receipt targets, banners and embedded previews, with drift fixtures and bilingual usage documentation.
