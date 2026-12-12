@@ -58,7 +58,7 @@ def test_offline_stdlib_gate_and_read_only_inventory(projection: Path) -> None:
               for p in projection.rglob("*") if p.is_file()}
     result = run_gate(projection)
     assert result.returncode == 0, result.stderr
-    assert "json=19, hashes=18, catalog=14, receipt_targets=17, banners=14, previews=14" in result.stdout
+    assert "json=20, hashes=19, catalog=15, receipt_targets=18, banners=15, previews=15" in result.stdout
     after = {p.relative_to(projection): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in projection.rglob("*") if p.is_file()}
     assert before == after
@@ -123,6 +123,8 @@ def test_every_json_including_unhashed_tokens_is_parsed(projection: Path, conten
 @pytest.mark.parametrize(("field", "value", "message"), [
     ("content_hash", "0" * 64, "content_hash pin differs"),
     ("id", "ellmos-wrong-bundle", "reference ID differs"),
+    ("id", "../marker", "invalid bundle ID"),
+    ("id", "marker-", "invalid bundle ID"),
     ("manifest", "other.json", "manifest path/ID mismatch"),
     ("pillar", "domain", "pillar differs"),
     ("class", "invented", "unknown catalog class"),
@@ -290,7 +292,7 @@ def test_json_inventory_is_closed(projection: Path, change: str) -> None:
         (projection / "assets/design/tokens.json").unlink()
     else:
         (projection / "contracts/unreleased.json").write_text("{}", encoding="utf-8")
-    rejected(projection, "manifests", "19 JSON documents")
+    rejected(projection, "manifests", "20 JSON documents")
 
 
 @pytest.mark.parametrize("surface", ["assets/banners", "docs/preview"])

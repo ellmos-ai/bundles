@@ -24,8 +24,8 @@ RECEIPT = "manifests/export-receipt.v1.json"
 TOKENS = "assets/design/tokens.json"
 PILLARS = {"memory", "control", "uas", "domain"}
 HASH = re.compile(r"[0-9a-f]{64}\Z")
-# A lowercase slug, safe as a path segment. New bundles no longer carry the old name prefix.
-BUNDLE_ID = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)+\Z")
+# A lowercase slug of one or more words, safe as a path segment.
+BUNDLE_ID = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
 
 
 class Invalid(ValueError):
@@ -174,7 +174,7 @@ def check_svg(text: str, path: str) -> None:
 def validate(root: Path = ROOT) -> dict[str, int]:
     paths = sorted(p.relative_to(root).as_posix() for folder in ("manifests", "contracts", "assets/design")
                    for p in (root / folder).rglob("*.json"))
-    require(len(paths) == 19, "manifests", "released projection must contain 19 JSON documents")
+    require(len(paths) == 20, "manifests", "released projection must contain 20 JSON documents")
     docs = {path: read_document(root, path) for path in paths}
     require(all(p in docs for p in (CATALOG, RECEIPT, TOKENS)), "manifests", "catalog, receipt and tokens required")
     hashed = set(docs) - {TOKENS}
@@ -187,7 +187,7 @@ def validate(root: Path = ROOT) -> dict[str, int]:
     catalog, receipt = docs[CATALOG], docs[RECEIPT]
     require(catalog.get("schema") == "ellmos.bundles.catalog.v1", CATALOG, "catalog schema mismatch")
     entries = rows(catalog.get("bundles"), CATALOG, "bundles")
-    require(len(entries) == 14, CATALOG, "released catalog must contain 14 entries")
+    require(len(entries) == 15, CATALOG, "released catalog must contain 15 entries")
     pillar_spec = catalog.get("pillars")
     require(isinstance(pillar_spec, dict), CATALOG, "pillars metadata must be an object")
     omissions = pillar_spec.get("omissions")
@@ -228,13 +228,13 @@ def validate(root: Path = ROOT) -> dict[str, int]:
                     require(target_entry.get("class") == "choice", path, "choice reference must target class choice")
 
     require(receipt.get("schema") == "ellmos.open-ocean-export-receipt.v1"
-            and receipt.get("bundle_count") == 14, RECEIPT, "receipt schema/bundle_count mismatch")
+            and receipt.get("bundle_count") == 15, RECEIPT, "receipt schema/bundle_count mismatch")
     require(isinstance(receipt.get("source_commit"), str)
             and re.fullmatch(r"[0-9a-f]{40}", receipt["source_commit"]), RECEIPT, "invalid source commit metadata")
     require(isinstance(receipt.get("export_contract_sha256"), str)
             and HASH.fullmatch(receipt["export_contract_sha256"]), RECEIPT, "invalid export contract hash metadata")
     files = rows(receipt.get("files"), RECEIPT, "files")
-    require(len(files) == 17, RECEIPT, "receipt must contain 17 exported targets")
+    require(len(files) == 18, RECEIPT, "receipt must contain 18 exported targets")
     targets: set[str] = set()
     for item in files:
         path = item.get("exported_path")

@@ -157,6 +157,16 @@
       "class": "platform",
       "content_hash": "e3713f03d82dccd584fd1e57a36246533f1ae686e249f6b23bbda2cc0cbd134b",
       "pillar": "control"
+    },
+    {
+      "id": "marker",
+      "path": "manifests/bundles/marker/bundle.v1.json",
+      "manifest": "bundle.v1.json",
+      "visibility": "public",
+      "status": "registered",
+      "class": "platform",
+      "content_hash": "293936e94ae1cd9c509dae5ad90df1e09a57cdd35d7bda1931a32c1762e61655",
+      "pillar": "control"
     }
   ],
   "bundle_classes": {
@@ -186,7 +196,7 @@
     ],
     "synthetic_meaning": "A bundle whose members are bundles. It is not a deployment unit of its own: deployment resolution expands it to its members and continues to count functional classes."
   },
-  "content_hash": "157f096588066e7c78494abaf4eb070481a59741a03b27ffa1e8174342a4e612",
+  "content_hash": "31f7c915832a3ea51356ebf962556aed686e26e315e38ba3fceea2ff0545bc90",
   "pillars": {
     "values": [
       "memory",

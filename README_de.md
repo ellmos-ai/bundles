@@ -10,7 +10,7 @@ Die Rezept-Schicht des ellmos-Ökosystems: Bundle-Manifeste, Kataloge und Kompos
 [![Code-Stil: ruff](https://img.shields.io/badge/Code--Stil-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Tests: pytest](https://img.shields.io/badge/Tests-pytest-blue.svg)](tests)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green.svg)](LICENSE)
-[![Bundles: 14](https://img.shields.io/badge/Bundles-14%20Manifeste-informational.svg)](manifests/bundles.catalog.v1.json)
+[![Bundles: 15](https://img.shields.io/badge/Bundles-15%20Manifeste-informational.svg)](manifests/bundles.catalog.v1.json)
 [![Schema: v1](https://img.shields.io/badge/Schema-ellmos.bundle.v1-blueviolet.svg)](contracts/bundle-family-contract.v1.json)
 [![Status: Öffentliche Freigabe](https://img.shields.io/badge/Status-%C3%96ffentliche%20Freigabe-success.svg)](README_de.md#zuerst-lesen-was-ein-bundle-ist-und-was-nicht)
 [![llms.txt](https://img.shields.io/badge/llms.txt-bereit-blue.svg)](llms.txt)
@@ -58,7 +58,7 @@ dieser Veröffentlichung und kein Beiwerk.
 
 ## Was heute darin liegt
 
-14 Bundles: zwei Ringe und ein Host. Von jedem einzelnen ist jede Komponente heute öffentlich verfügbar,
+15 Bundles: zwei Ringe, ein lokaler BACH-Host und die Komposition `marker`. Von jedem einzelnen ist jede Komponente heute öffentlich verfügbar,
 auch die optionalen — das ist das Aufnahmekriterium.
 
 **Ring 1 — der Funktionskern.** Das Minimum, das zusammen ein arbeitsfähiges System ergibt:
@@ -149,7 +149,7 @@ Der Rollout ist inkrementell, kein Big Bang. Ein Bundle geht grün, wenn jede se
 
 | | |
 |---|---|
-| Bundles grün-fähig | **14** |
+| Bundles grün-fähig | **15** |
 | Blockiert durch nicht-öffentliche Komponenten | 17 weitere Bundles |
 | Größter Einzelhebel | am 2026-08-08 weitgehend aufgelöst — drei der vier Repositories sind öffentlich; allein `ellmos-core` blockiert noch drei Bundles |
 
@@ -219,15 +219,15 @@ Quelle sind nicht erforderlich:
 python -I -S tools/validate_projection.py
 ```
 
-Dieses rein lesende Gate parst alle 19 öffentlichen JSON-Dokumente und prüft die 18
+Dieses rein lesende Gate parst alle 20 öffentlichen JSON-Dokumente und prüft die 19
 deklarierten kanonischen SHA-256-Hashes: UTF-8-JSON, sortierte Schlüssel, kompakte
 Trennzeichen und nur das eigene `content_hash` des Dokuments entfernt. Verschachtelte
-Hashes bleiben Referenz-Pins. Es prüft die 14 Katalogeinträge gegen Manifestpfade, IDs
-und Hashes, öffentliche Contract- und Choice-Bundle-Pins sowie die 17 eindeutigen
+Hashes bleiben Referenz-Pins. Es prüft die 15 Katalogeinträge gegen Manifestpfade, IDs
+und Hashes, öffentliche Contract- und Choice-Bundle-Pins sowie die 18 eindeutigen
 öffentlichen Receipt-Ziele. Zielpfade müssen im Checkout bleiben, auch nach Auflösung
 symbolischer Links.
 
-Außerdem prüft es alle 14 SVG-Banner und eingebetteten Vorschauen gegen den
+Außerdem prüft es alle 15 SVG-Banner und eingebetteten Vorschauen gegen den
 eingefrorenen Generator, mit den zwei katalogbelegten Säulen-/Chip-Ausnahmen aus
 [`assets/design/README.md`](assets/design/README.md). Fehlende Säulenbelege führen zum
 Fehler; das Gate weist keine neue Säule zu und ändert kein Asset. Fehler nennen die
@@ -241,12 +241,12 @@ Das Gate prüft ihr Format und die öffentlichen Ziele, ohne `source_path` oder 
 privaten Exportvertrag aufzulösen. Es belegt öffentliche interne Konsistenz und
 reproduzierbare Banner; Quellauthentizität, vollständige Bereinigung und private
 Kompositionssemantik bleiben den Quellprüfungen vorbehalten. Der feste Bestand von
-19/14/17 erfasst diese freigegebene Projektion und erlaubt keine Veröffentlichung
+20/15/18 erfasst diese freigegebene Projektion und erlaubt keine Veröffentlichung
 weiterer Rezepte.
 
 ## Banner & Seiten
 
-**Status: Die Serie steht.** Alle 14 Bundles haben einen Banner, eine deutsche Seite und eine
+**Status: Die Serie steht.** Alle 14 Serien-Bundles haben einen Banner, eine deutsche Seite und eine
 in sich geschlossene lokale Vorschau. Das Design wurde am Piloten
 (`ellmos-daily-life-bundle`) abgenommen und ist seitdem eingefroren: Paletten, Template und
 Generator bewegen sich nicht mehr, die Serie ergänzt nur noch Szenen und schleift über den

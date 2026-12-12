@@ -1,0 +1,200 @@
+{
+  "schema": "ellmos.bundle.v1",
+  "id": "marker",
+  "version": "1.0.0",
+  "status": "registered",
+  "lifecycle": "draft",
+  "authority": {
+    "kind": "declarative-shadow",
+    "runtime_authority": false
+  },
+  "provenance": {
+    "source_plan": "Open201 2026-12-08"
+  },
+  "display_name": "Marker",
+  "purpose": [
+    "Compose one mile201 runtime host with the shared operator GUI and the Open201 core modules.",
+    "Die Komposition bindet einen mile201-Host, die gemeinsame Bedienoberfläche und die Open201-Kernmodule."
+  ],
+  "visibility": "public",
+  "pillar": "control",
+  "assurance_contract": {
+    "ref": "contract:mandatory-assurance-v1",
+    "version": "1.0.0"
+  },
+  "functional_contracts": [
+    {
+      "path": "contracts/bundle-family-contract.v1.json",
+      "content_hash": "e698a020d012b0c529522d2d075d9cf3d05d555850e6229e40556e434eb53325"
+    }
+  ],
+  "components": [
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:mile201",
+        "version": "0.1.0"
+      },
+      "role": "local-mile201-runtime-host",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:ellmos-system-gui",
+        "version": "0.2.44"
+      },
+      "role": "shared-operator-gui-distribution",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:201miles-chat",
+        "version": "0.3.3"
+      },
+      "role": "chat-runtime",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:ellmos-scheduler",
+        "version": "0.3.7"
+      },
+      "role": "scheduler",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:assistant-core",
+        "version": "0.2.2"
+      },
+      "role": "orders-and-notifications",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:task-master",
+        "version": "f9ab4ee18ae46c11e4b6a1404b53309342b0731f"
+      },
+      "role": "task-selection",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:USMC",
+        "version": "0c949787b2c5181375aa74a3f7504ae0cc819643"
+      },
+      "role": "curated-memory",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:GARDENER",
+        "version": "70f2cc075ab0b64b01d2224760a6e4476a0b58da"
+      },
+      "role": "organic-memory",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:policy-registry",
+        "version": "0.2.4"
+      },
+      "role": "policy-registry",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:lock-master",
+        "version": "1.11.0"
+      },
+      "role": "lock-coordination",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:connectors",
+        "version": "22872fb7d51785034e81c27a4fd19d504713f3b2"
+      },
+      "role": "connectors",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:ocean-resources",
+        "version": "0.2.0"
+      },
+      "role": "resource-management",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:201miles-agent-bridge",
+        "version": "1.0.2"
+      },
+      "role": "agent-integration",
+      "requirement": "required",
+      "provides": [],
+      "consumes": []
+    },
+    {
+      "type": "module",
+      "ref": {
+        "ref": "module:ellmos-talk",
+        "version": "0.1.0"
+      },
+      "role": "voice-companion",
+      "requirement": "optional",
+      "provides": [],
+      "consumes": []
+    }
+  ],
+  "composition_notes": {
+    "source_binding": "Resolve this draft with its pinned module catalog, component bindings and shared GUI archive.",
+    "publication": "Local candidate. Some provider commits still require public release.",
+    "voice": "Talk is an optional voice companion. Its optional voice.io provider is outside this recipe."
+  },
+  "profiles": {
+    "full": {
+      "include": [],
+      "exclude": [],
+      "overrides": {}
+    }
+  },
+  "content_hash": "293936e94ae1cd9c509dae5ad90df1e09a57cdd35d7bda1931a32c1762e61655"
+}

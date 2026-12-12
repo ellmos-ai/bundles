@@ -11,7 +11,7 @@ knowledge.
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Tests: pytest](https://img.shields.io/badge/tests-pytest-blue.svg)](tests)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Bundles: 14](https://img.shields.io/badge/bundles-14%20manifests-informational.svg)](manifests/bundles.catalog.v1.json)
+[![Bundles: 15](https://img.shields.io/badge/bundles-15%20manifests-informational.svg)](manifests/bundles.catalog.v1.json)
 [![Schema: v1](https://img.shields.io/badge/schema-ellmos.bundle.v1-blueviolet.svg)](contracts/bundle-family-contract.v1.json)
 [![Status: Public Release](https://img.shields.io/badge/status-public%20release-success.svg)](README.md#read-this-first-what-a-bundle-is-and-what-it-is-not)
 [![llms.txt](https://img.shields.io/badge/llms.txt-ready-blue.svg)](llms.txt)
@@ -56,7 +56,7 @@ afterthought.
 
 ## What is in here today
 
-14 bundles: two rings and one host. Every component of every one of them is publicly available today,
+15 bundles: two rings, one local BACH host and the `marker` composition. Every component of every one of them is publicly available today,
 optional components included — that is the admission criterion.
 
 **Ring 1 — the functional core.** The smallest set that adds up to a working system: memory both
@@ -147,7 +147,7 @@ and checked.
 
 | | |
 |---|---|
-| Bundles green-capable | **14** |
+| Bundles green-capable | **15** |
 | Blocked by components that are not public | 17 further bundles |
 | Largest single lever | largely resolved on 2026-08-08 — three of the four repositories are public; `ellmos-core` alone still blocks three bundles |
 
@@ -215,14 +215,14 @@ source is needed:
 python -I -S tools/validate_projection.py
 ```
 
-This read-only gate parses all 19 public JSON documents and verifies the 18 declared
+This read-only gate parses all 20 public JSON documents and verifies the 19 declared
 canonical SHA-256 hashes: UTF-8 JSON, sorted keys, compact separators, and only the
 document's own `content_hash` removed. Nested hashes remain reference pins. It checks
-the 14 catalog entries against manifest paths, IDs and hashes, public contract and
-choice-bundle pins, and the receipt's 17 unique public targets. Target paths must stay
+the 15 catalog entries against manifest paths, IDs and hashes, public contract and
+choice-bundle pins, and the receipt's 18 unique public targets. Target paths must stay
 inside the checkout, including resolved symbolic links.
 
-It also checks all 14 SVG banners and embedded previews against the frozen renderer,
+It also checks all 15 SVG banners and embedded previews against the frozen renderer,
 with the two catalog-backed pillar/chip exceptions described in
 [`assets/design/README.md`](assets/design/README.md). Missing pillar evidence fails;
 the gate never assigns a new pillar or changes an asset. Errors name the relative
@@ -234,12 +234,12 @@ The receipt's `source_sha256` fields hash private original bytes, not exported b
 The gate checks their format and the public targets, without resolving `source_path`
 or the private export contract. It proves public internal consistency and banner
 reproducibility; source authenticity, redaction completeness and private composition
-semantics remain with the source checks. The fixed 19/14/17 inventory covers this
+semantics remain with the source checks. The fixed 20/15/18 inventory covers this
 released projection and grants no authority to publish further recipes.
 
 ## Banners and pages
 
-**Status: the series is complete.** All 14 bundles have a banner, a page in German and a
+**Status: the series is complete.** All 14 series bundles have a banner, a page in German and a
 self-contained local preview. The design was ratified on the pilot
 (`ellmos-daily-life-bundle`) and is frozen since: palettes, template and generator do not move
 any more, the series only adds scenes and polishes over the catalogue.
